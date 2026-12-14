@@ -4,8 +4,14 @@ import webcolors
 from collections import deque
 from flask import Flask, Response, jsonify
 from picamera2 import Picamera2
+import logging
+logging.getLogger("werkzeug").setLevel(logging.ERROR)
 
 app = Flask(__name__)
+
+werkzeug_log = logging.getLogger("werkzeug")
+werkzeug_log.setLevel(logging.ERROR)
+werkzeug_log.propagate = False
 
 # Variável global para armazenar a última cor detetada (para o painel lateral)
 current_detected_color = {"name": "A procurar...", "rgb": (100, 100, 100)}
