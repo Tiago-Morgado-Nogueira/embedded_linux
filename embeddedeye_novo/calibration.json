@@ -1,0 +1,14 @@
+{
+  "pan": {
+    "home_us": 1500,
+    "min_us": 1000,
+    "max_us": 2000,
+    "invert": true
+  },
+  "tilt": {
+    "home_us": 1520,
+    "min_us": 1000,
+    "max_us": 2000,
+    "invert": false
+  }
+}

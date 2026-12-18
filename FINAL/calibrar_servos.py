@@ -1,56 +1,61 @@
 #!/usr/bin/env python3
-"""Calibração dos servos pan/tilt (mesma configuração do centroid_servo_tracker.py).
+"""Calibrar a posição inicial da câmara (pan/tilt).
 
-Uso:  python3 calibrar_servos.py
+Uso (com o tracker parado):  python3 FINAL/calibrar_servos.py
+
+Os servos não sabem onde estão: o tracker manda-os sempre para um ângulo fixo
+ao arrancar. Este script serve para encontrar o ângulo em que a câmara fica
+DIREITA e virada para a frente, e guarda-o em FINAL/posicao_inicial.json.
+O centroid_servo_tracker.py lê esse ficheiro e passa a arrancar nessa posição.
+
 Comandos (escrever e Enter):
-    p 10     -> pan a +10 graus
-    t -5     -> tilt a -5 graus
-    0        -> os dois a 0 graus (a "posição inicial" do tracker)
-    q        -> sair (larga os servos)
-
-1. Escreve 0: os servos vão para a posição que o tracker considera o centro.
-2. Se a câmara não ficar direita e virada para a frente, desaperta o parafuso
-   do braço (horn) desse servo, endireita a câmara à mão e volta a apertar.
-3. Para o ajuste fino, experimenta ângulos pequenos (p 3, t -4, ...) até ficar
-   direita e põe esse valor em home_angle no main() do tracker.
-4. Confirma também que 'p' mexe o servo de baixo (pan) e 't' o lateral (tilt).
-   Se estiverem trocados, troca os pinos 18/19 no main() do tracker.
+    w / s      -> tilt +1 / -1   (w 5 = +5)
+    d / a      -> pan  +1 / -1   (d 5 = +5)
+    0          -> pan = 0, tilt = 0
+    g          -> GRAVAR a posição atual como posição inicial
+    q          -> sair
+Usa a mesma configuração do tracker (pinos, invert, PWM de hardware ou gpiozero).
 """
-from gpiozero import AngularServo
-from gpiozero.pins.lgpio import LGPIOFactory
+import json
 
-factory = LGPIOFactory()
-pan = AngularServo(18, initial_angle=None, min_angle=-70, max_angle=70,
-                   min_pulse_width=0.0005, max_pulse_width=0.0025, pin_factory=factory)
-tilt = AngularServo(19, initial_angle=None, min_angle=-40, max_angle=40,
-                    min_pulse_width=0.0005, max_pulse_width=0.0025, pin_factory=factory)
+from centroid_servo_tracker import HOME_PATH, make_servos
+
+servos = make_servos()
+pan, tilt = servos.set_angles(servos.init_pan, servos.init_tilt)
 
 print(__doc__)
+print(f"Posição atual: pan={pan:+.1f}  tilt={tilt:+.1f}  (endireita a câmara com w/s e a/d, depois g)")
+
+STEP = {"w": (0, 1), "s": (0, -1), "d": (1, 0), "a": (-1, 0)}
+
 try:
     while True:
-        cmd = input("> ").strip().lower().split()
-        if not cmd:
+        parts = input("> ").strip().lower().split()
+        if not parts:
             continue
-        if cmd[0] == "q":
+        cmd = parts[0]
+        if cmd == "q":
             break
-        try:
-            if cmd[0] == "0":
-                pan.angle = 0
-                tilt.angle = 0
-            elif cmd[0] == "p" and len(cmd) == 2:
-                pan.angle = max(-70, min(70, float(cmd[1])))
-            elif cmd[0] == "t" and len(cmd) == 2:
-                tilt.angle = max(-40, min(40, float(cmd[1])))
-            else:
-                print("Comando inválido (p <graus>, t <graus>, 0, q)")
-                continue
-        except ValueError:
-            print("Ângulo inválido")
+        if cmd == "g":
+            HOME_PATH.write_text(json.dumps({"pan": pan, "tilt": tilt}, indent=2), encoding="utf-8")
+            print(f"Gravado em {HOME_PATH.name}: pan={pan:+.1f} tilt={tilt:+.1f}. O tracker vai arrancar aqui.")
             continue
-        print(f"pan={pan.angle}  tilt={tilt.angle}")
+        if cmd == "0":
+            pan, tilt = servos.set_angles(0.0, 0.0)
+        elif cmd in STEP:
+            try:
+                n = float(parts[1]) if len(parts) > 1 else 1.0
+            except ValueError:
+                print("Número inválido")
+                continue
+            dp, dt = STEP[cmd]
+            pan, tilt = servos.set_angles(pan + dp * n, tilt + dt * n)
+        else:
+            print("Comandos: w/s (tilt), a/d (pan), 0, g (gravar), q (sair)")
+            continue
+        print(f"pan={pan:+.1f}  tilt={tilt:+.1f}")
 except (KeyboardInterrupt, EOFError):
     pass
 finally:
-    pan.detach()
-    tilt.detach()
+    servos.close()
     print("Servos largados.")

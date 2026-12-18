@@ -46,6 +46,7 @@ MAX_JUMP_PX = 120.0            # while tracking: max centroid jump between frame
 SIZE_RATIO_RANGE = (0.3, 3.0)  # blob area vs saved object area (object can move closer/further)
 REFERENCE_PATH = Path(__file__).resolve().parent / "object_reference.jpg"
 REFERENCE_META_PATH = Path(__file__).resolve().parent / "object_reference.json"
+HOME_PATH = Path(__file__).resolve().parent / "posicao_inicial.json"  # written by calibrar_servos.py
 
 # Servo settings (Pan = GPIO 18 / pin 12, Tilt = GPIO 19 / pin 35)
 SERVO_ENABLED = True           # False -> run camera tracker without touching GPIO
@@ -327,6 +328,19 @@ class PanTiltServos:
     def return_to_initial(self) -> tuple[float, float]:
         """Return smoothly to the initial servo positions saved at startup."""
         return self.move_smooth(self.init_pan, self.init_tilt)
+
+    def set_angles(self, pan: float, tilt: float) -> tuple[float, float]:
+        """Move straight to (pan, tilt), clamped to the axis limits (used by the calibration)."""
+        with self.lock:
+            if not self._allow_gpio:
+                return round(self.pan_pos, 1), round(self.tilt_pos, 1)
+            self._ensure_servos()
+            self.enabled = True
+            self.pan_pos = self._clamp(pan, self.pan_cfg)
+            self.tilt_pos = self._clamp(tilt, self.tilt_cfg)
+            self._write_both(self.pan_pos, self.tilt_pos)
+            self.last_update = time.time()
+            return round(self.pan_pos, 1), round(self.tilt_pos, 1)
 
     def get_angles(self) -> tuple[float, float]:
         with self.lock:
@@ -1043,17 +1057,31 @@ def status():
         return jsonify(dict(status_data))
 
 
+def load_home() -> tuple[float, float]:
+    """Initial pose (pan, tilt) saved by calibrar_servos.py; (0, 0) if not calibrated yet."""
+    try:
+        data = json.loads(HOME_PATH.read_text(encoding="utf-8"))
+        return float(data.get("pan", 0.0)), float(data.get("tilt", 0.0))
+    except (OSError, ValueError, TypeError, AttributeError):
+        return 0.0, 0.0
+
+
+def make_servos() -> PanTiltServos:
+    """Servo configuration shared by the tracker and by calibrar_servos.py."""
+    home_pan, home_tilt = load_home()
+    pan_cfg = AxisConfig(name="pan", pin=18, min_angle=-70.0, max_angle=70.0,
+                         home_angle=home_pan, invert=True)
+    tilt_cfg = AxisConfig(name="tilt", pin=19, min_angle=-40.0, max_angle=40.0,
+                          home_angle=home_tilt, invert=False)
+    return PanTiltServos(pan_cfg=pan_cfg, tilt_cfg=tilt_cfg, enabled=SERVO_ENABLED)
+
+
 def main():
-    pan_cfg = AxisConfig(name="pan", pin=18, min_angle=-70.0, max_angle=70.0, home_angle=0.0, invert=True)
-    tilt_cfg = AxisConfig(
-        name="tilt",
-        pin=19,
-        min_angle=-40.0,
-        max_angle=40.0,
-        home_angle=0.0,
-        invert=False,
-    )
-    servos = PanTiltServos(pan_cfg=pan_cfg, tilt_cfg=tilt_cfg, enabled=SERVO_ENABLED)
+    servos = make_servos()
+    if not HOME_PATH.exists():
+        print("AVISO: posição inicial não calibrada. Corre primeiro: python3 FINAL/calibrar_servos.py")
+    else:
+        print(f"Posição inicial: pan={servos.init_pan:+.1f} tilt={servos.init_tilt:+.1f}")
 
     if load_reference():
         print("Referência visual carregada do ficheiro.")
