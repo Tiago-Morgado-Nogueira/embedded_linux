@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Grava o que o ball_tracking.py mostra no browser (imagem + máscara) para um .mp4.
+"""Record what ball_tracking.py shows in the browser (image + mask) to an .mp4 file.
 
-Num terminal:   python3 ball_tracking.py --web 2>&1 | tee log.txt
-Noutro:         python3 gravar.py                 # grava até Ctrl+C
-                python3 gravar.py --segundos 60   # grava 60 s
+In one terminal:  python3 ball_tracking.py --web 2>&1 | tee log.txt
+In another:       python3 gravar.py                 # record until Ctrl+C
+                  python3 gravar.py --segundos 60   # record 60 s
 
-Resultado: gravacao_AAAAMMDD_HHMMSS.mp4 (imagem à esquerda, máscara à direita,
-com a hora no canto). Manda o .mp4 e o log.txt para análise.
+Output: gravacao_AAAAMMDD_HHMMSS.mp4 (image on the left, mask on the right,
+with the time in the corner). Send the .mp4 and log.txt for analysis.
 """
 import argparse
 import threading
@@ -20,7 +20,7 @@ FPS = 15
 
 
 def read_mjpeg(url, store, key, stop):
-    """Lê um stream MJPEG e guarda sempre a última imagem em store[key]."""
+    """Read an MJPEG stream and always store the latest image in store[key]."""
     while not stop.is_set():
         try:
             resp = urllib.request.urlopen(url, timeout=5)
@@ -33,8 +33,8 @@ def read_mjpeg(url, store, key, stop):
                     break
                 buf += chunk
                 while True:
-                    start = buf.find(b"\xff\xd8")            # início de um JPEG
-                    end = buf.find(b"\xff\xd9", start + 2)   # fim do JPEG
+                    start = buf.find(b"\xff\xd8")            # start of a JPEG
+                    end = buf.find(b"\xff\xd9", start + 2)   # end of a JPEG
                     if start < 0 or end < 0:
                         break
                     jpg = buf[start:end + 2]
@@ -42,7 +42,7 @@ def read_mjpeg(url, store, key, stop):
                     img = cv2.imdecode(np.frombuffer(jpg, np.uint8), cv2.IMREAD_COLOR)
                     if img is not None:
                         store[key] = img
-                if len(buf) > 5_000_000:                     # proteção: lixo acumulado
+                if len(buf) > 5_000_000:                     # protection: accumulated junk
                     buf = buf[buf.rfind(boundary):] if boundary in buf else b""
         except Exception as e:
             if not stop.is_set():

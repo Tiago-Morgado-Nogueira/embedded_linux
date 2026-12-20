@@ -1,4 +1,4 @@
-"""Deteção de UM alvo de uma cor (sem hardware: testável em qualquer PC)."""
+"""Detection of ONE coloured target (hardware-free: testable on any PC)."""
 from collections import namedtuple
 
 import cv2
@@ -15,16 +15,16 @@ def colour_mask(bgr, ranges):
     mask = np.zeros(hsv.shape[:2], np.uint8)
     for lo, hi in ranges:
         mask |= cv2.inRange(hsv, np.array(lo, np.uint8), np.array(hi, np.uint8))
-    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, _KERNEL)    # tira ruído
-    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, _KERNEL)   # tapa buracos
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, _KERNEL)    # remove noise
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, _KERNEL)   # fill holes
     return mask
 
 
 def find_target(bgr, ranges, min_area=config.MIN_AREA_PX):
-    """Maior blob da cor. Devolve (Target ou None, máscara).
+    """Largest colour blob. Return (Target or None, mask).
 
-    ex, ey: erro normalizado em [-1, 1] em relação ao centro da imagem
-            (ex > 0: alvo à direita; ey > 0: alvo em baixo)."""
+    ex, ey: normalized error in [-1, 1] relative to the image centre
+            (ex > 0: target to the right; ey > 0: target below)."""
     mask = colour_mask(bgr, ranges)
     contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     if not contours:
@@ -40,7 +40,7 @@ def find_target(bgr, ranges, min_area=config.MIN_AREA_PX):
 
 
 def draw(bgr, target, state, pan_deg, tilt_deg, colour):
-    """Desenha centro, zona morta, alvo e estado na imagem (in place)."""
+    """Draw the centre, dead zone, target, and state on the image (in place)."""
     h, w = bgr.shape[:2]
     dx, dy = int(config.DEAD_ZONE * w / 2), int(config.DEAD_ZONE * h / 2)
     cv2.rectangle(bgr, (w // 2 - dx, h // 2 - dy), (w // 2 + dx, h // 2 + dy), (255, 255, 255), 1)

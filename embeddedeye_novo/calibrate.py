@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""Calibração dos servos (fazer UMA vez, com o run.py parado).
+"""Servo calibration (run once, with run.py stopped).
 
     python3 calibrate.py
 
-Os servos não sabem onde estão: o programa tem de lhes dizer um pulso exato.
-Aqui escolhes, para cada servo:
-  - HOME : o pulso em que a câmara fica DIREITA e virada para a frente
-  - MIN/MAX : até onde pode ir sem bater na estrutura (limites de movimento)
-  - SENTIDO : para o pan, positivo = direita; para o tilt, positivo = cima
-Tudo é gravado em calibration.json e o run.py usa esses valores.
+The servos do not know where they are: the program has to tell them an exact pulse.
+For each servo, choose:
+  - HOME: the pulse at which the camera faces RIGHT and straight ahead
+  - MIN/MAX: how far it can move without hitting the structure (movement limits)
+  - DIRECTION: for pan, positive = right; for tilt, positive = up
+Everything is saved in calibration.json, and run.py uses these values.
 
-Comandos (escrever e Enter):
-  p / t        escolher o servo: pan (base) ou tilt (lateral)
-  + / -        mexer 10 us        ++ / --   mexer 50 us
-  h            gravar posição atual como HOME (câmara direita)
-  n / x        gravar posição atual como limite MIN / MAX
-  c            voltar ao HOME
-  r            testar o sentido (mexe um pouco e pergunta para onde foi)
-  g            GRAVAR calibration.json
-  q            sair
+Commands (type and press Enter):
+  p / t        choose the servo: pan (base) or tilt (side)
+  + / -        move 10 us        ++ / --   move 50 us
+  h            save the current position as HOME (camera facing right)
+  n / x        save the current position as the MIN / MAX limit
+  c            return to HOME
+  r            test direction (move slightly and ask where it went)
+  g            SAVE calibration.json
+  q            quit
 """
 import sys
 import time

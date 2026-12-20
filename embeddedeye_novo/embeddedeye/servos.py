@@ -1,13 +1,13 @@
-"""Controlo dos dois servos MG995 (pan/tilt).
+"""Control of the two MG995 servos (pan/tilt).
 
-Tudo é feito em MICROSSEGUNDOS de pulso (1000-2000 us), que é o que o servo
-realmente entende. Os ângulos são só uma conversão (US_PER_DEG).
+Everything is done in pulse MICROSECONDS (1000-2000 us), which is what the servo
+actually understands. Angles are only a conversion (US_PER_DEG).
 
-Dois backends, escolhidos automaticamente:
-  1. PWM de hardware pelo driver do kernel (/sys/class/pwm)  <- preferido, sem tremor
-     Requer em /boot/firmware/config.txt (+ reboot):
+Two backends are chosen automatically:
+  1. Hardware PWM through the kernel driver (/sys/class/pwm)  <- preferred, no jitter
+     Requires this in /boot/firmware/config.txt (+ reboot):
          dtoverlay=pwm-2chan,pin=18,func=2,pin2=19,func2=2
-  2. lgpio (tx_servo, PWM por software com pulso em us)       <- se o 1 não existir
+  2. lgpio (tx_servo, software PWM with pulse in us)          <- if 1 does not exist
 """
 import glob
 import json
@@ -19,7 +19,7 @@ from embeddedeye import config
 
 # ======================================================================= backends
 class HwPwmBackend:
-    """Um canal PWM de hardware (sysfs)."""
+    """A hardware PWM channel (sysfs)."""
     name = "PWM de hardware (kernel)"
 
     def __init__(self, pin):
@@ -31,13 +31,13 @@ class HwPwmBackend:
         self.path = os.path.join(self.chip, f"pwm{self.channel}")
         if not os.path.isdir(self.path):
             _write(os.path.join(self.chip, "export"), self.channel)
-            for _ in range(100):  # o udev demora um pouco a criar os ficheiros/permissões
+            for _ in range(100):  # udev takes a moment to create files/permissions
                 if os.access(os.path.join(self.path, "period"), os.W_OK):
                     break
                 time.sleep(0.02)
         period_ns = int(1e9 / config.SERVO_FREQ_HZ)
         _write(os.path.join(self.path, "enable"), 0, ignore=True)
-        # o duty tem de ser <= período: baixar o duty antes de mudar o período
+        # duty must be <= period: lower duty before changing the period
         _write(os.path.join(self.path, "duty_cycle"), 0, ignore=True)
         _write(os.path.join(self.path, "period"), period_ns)
 
@@ -50,12 +50,12 @@ class HwPwmBackend:
 
 
 class LgpioBackend:
-    """PWM por software do lgpio, com o pulso dado diretamente em us."""
+    """lgpio software PWM with the pulse supplied directly in us."""
     name = "lgpio (PWM por software)"
     _handle = None
 
     def __init__(self, pin):
-        import lgpio  # só importa se for preciso
+        import lgpio  # import only when needed
         self.lgpio = lgpio
         self.pin = pin
         if LgpioBackend._handle is None:
@@ -70,7 +70,7 @@ class LgpioBackend:
 
 
 class FakeBackend:
-    """Sem hardware (testes / --no-servos): só guarda o último pulso."""
+    """No hardware (tests / --no-servos): only stores the latest pulse."""
     name = "simulado (sem servos)"
 
     def __init__(self, pin):
@@ -94,7 +94,7 @@ def _write(path, value, ignore=False):
 
 
 def find_pwm_chip():
-    """Primeiro pwmchip com pelo menos 2 canais (o do overlay pwm-2chan)."""
+    """First pwmchip with at least 2 channels (from the pwm-2chan overlay)."""
     for chip in sorted(glob.glob("/sys/class/pwm/pwmchip*")):
         try:
             with open(os.path.join(chip, "npwm")) as f:
@@ -118,12 +118,12 @@ def make_backend(pin, mode="auto"):
     return LgpioBackend(pin)
 
 
-# ======================================================================= eixo
+# ======================================================================= axis
 class Axis:
-    """Um servo com posição inicial, limites e sentido calibrados.
+    """A servo with calibrated initial position, limits, and direction.
 
-    deg = 0 é a posição inicial (câmara direita). deg > 0 = pan para a DIREITA /
-    tilt para CIMA (o 'invert' da calibração garante isto)."""
+    deg = 0 is the initial position (camera facing right). deg > 0 = pan RIGHT /
+    tilt UP (the calibration 'invert' setting guarantees this)."""
 
     def __init__(self, name, backend, home_us, min_us, max_us, invert=False):
         if not min_us <= home_us <= max_us:
@@ -137,7 +137,7 @@ class Axis:
 
     @property
     def deg_limits(self):
-        """Limites de movimento em graus (relativos à posição inicial)."""
+        """Movement limits in degrees (relative to the initial position)."""
         a = (self.min_us - self.home_us) / config.US_PER_DEG
         b = (self.max_us - self.home_us) / config.US_PER_DEG
         if self.invert:
@@ -156,7 +156,7 @@ class Axis:
         return self.deg
 
     def write_us(self, us, force=False):
-        """Envia o pulso (sem limites: só para a calibração usar diretamente)."""
+        """Send the pulse (without limits: only calibration uses it directly)."""
         us = int(round(us))
         if force or self.last_us is None or abs(us - self.last_us) >= config.MIN_WRITE_STEP_US:
             self.backend.write_us(us)

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""EmbeddedEye: segue um objeto de uma cor com a câmara e os servos pan/tilt.
+"""EmbeddedEye: follow a coloured object with the camera and pan/tilt servos.
 
     python3 run.py                 # normal
-    python3 run.py --colour blue   # outra cor
-    python3 run.py --no-servos     # só visão, sem mexer nos servos
+    python3 run.py --colour blue   # another colour
+    python3 run.py --no-servos     # vision only, without moving the servos
 
 Browser: http://<ip-do-pi>:5000
-Terminal (escrever e Enter):  s = seguir | p = parar | h = home | <cor> | q = sair
+Terminal (type and press Enter):  s = follow | p = stop | h = home | <colour> | q = quit
 """
 import argparse
 import sys
@@ -35,7 +35,7 @@ def terminal(tracker):
         elif cmd == "q":
             print("A sair...")
             import _thread
-            _thread.interrupt_main()   # igual a Ctrl+C: o main() arruma tudo
+            _thread.interrupt_main()   # same as Ctrl+C: main() cleans everything up
             return
 
 

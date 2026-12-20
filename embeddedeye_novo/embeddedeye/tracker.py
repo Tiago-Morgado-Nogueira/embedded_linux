@@ -1,7 +1,7 @@
-"""Ciclo principal: câmara -> visão -> controlador -> servos.
+"""Main loop: camera -> vision -> controller -> servos.
 
-Corre numa ÚNICA thread, que é a única que mexe na câmara e nos servos.
-A página web e o terminal só leem o estado ou mudam flags."""
+Runs in a SINGLE thread, the only one that moves the camera and servos.
+The web page and terminal only read state or change flags."""
 import threading
 import time
 
@@ -20,7 +20,7 @@ class Tracker:
         self.lock = threading.Lock()
         self.frame_ready = threading.Condition()
         self.stop_event = threading.Event()
-        self.active = False                 # seguir o alvo? (começa parado)
+        self.active = False                 # follow the target? (starts stopped)
         self.colour = config.DEFAULT_COLOUR
         self._home_request = False
         self.jpeg = None
@@ -28,9 +28,9 @@ class Tracker:
         self.status = {}
         self.thread = threading.Thread(target=self._loop, daemon=True)
 
-    # ---------------------------------------------------------- comandos
+    # ---------------------------------------------------------- commands
     def start(self):
-        self.pt.go_home()                    # vai para a posição calibrada e segura
+        self.pt.go_home()                    # go to the calibrated and safe position
         self.thread.start()
 
     def set_active(self, on):
@@ -52,7 +52,7 @@ class Tracker:
         if self.thread.is_alive():
             self.thread.join(timeout=2)
 
-    # ---------------------------------------------------------- ciclo
+    # ---------------------------------------------------------- loop
     def _loop(self):
         fps, t_fps, n = 0.0, time.time(), 0
         t_print = 0.0

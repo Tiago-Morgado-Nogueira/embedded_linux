@@ -1,4 +1,4 @@
-"""Testes sem hardware:  python3 -m pytest tests"""
+"""Hardware-free tests:  python3 -m pytest tests"""
 import json
 import os
 import time
@@ -23,7 +23,7 @@ def frame_with(cx, cy, colour=(0, 230, 255), size=60):
     return f
 
 
-# ------------------------------------------------------------------ visão
+# ------------------------------------------------------------------ vision
 def test_vision_finds_target_and_error_sign():
     t, _ = find_target(frame_with(480, 120), YELLOW)
     assert t is not None and abs(t.cx - 480) < 2 and abs(t.cy - 120) < 2
@@ -41,7 +41,7 @@ def test_vision_red_two_ranges():
     assert find_target(frame_with(200, 200, colour=(60, 0, 255)), red)[0] is not None
 
 
-# ------------------------------------------------------------------ controlador
+# ------------------------------------------------------------------ controller
 def test_dead_zone_keeps_camera_still():
     c = PanTiltController()
     assert c.update((0.05, -0.05), 0.0) == (0.0, 0.0, TRACKING)
@@ -49,7 +49,7 @@ def test_dead_zone_keeps_camera_still():
 
 def test_moves_towards_target_with_step_limit():
     c = PanTiltController()
-    pan, tilt, _ = c.update((0.9, -0.9), 0.0)          # alvo à direita e em cima
+    pan, tilt, _ = c.update((0.9, -0.9), 0.0)          # target to the right and above
     assert pan == config.MAX_STEP_DEG and tilt == config.MAX_STEP_DEG
 
 
@@ -85,11 +85,11 @@ def test_axis_mapping_limits_and_invert():
     assert ax.backend.us == 1450
     ax.set_deg(9)
     assert ax.backend.us == round(1450 + 9 * config.US_PER_DEG)
-    ax.set_deg(500)                                    # pedido fora dos limites
+    ax.set_deg(500)                                    # request outside the limits
     assert ax.backend.us == 1900
     inv = Axis("tilt", FakeBackend(19), home_us=1500, min_us=1200, max_us=1700, invert=True)
     inv.set_deg(9)
-    assert inv.backend.us < 1500                       # invertido: + graus = pulso menor
+    assert inv.backend.us < 1500                       # inverted: + degrees = smaller pulse
     lo, hi = inv.deg_limits
     assert lo == pytest.approx(-200 / config.US_PER_DEG) and hi == pytest.approx(300 / config.US_PER_DEG)
 
@@ -123,10 +123,10 @@ def test_calibration_roundtrip(tmp_path):
     assert cal2["calibrated"] and cal2["tilt"]["home_us"] == 1380 and cal2["pan"]["invert"] is True
 
 
-# ------------------------------------------------------------------ sistema completo (simulado)
+# ------------------------------------------------------------------ complete system (simulated)
 class SimCamera:
-    """Câmara simulada: o objeto mexe-se na imagem conforme o PULSO enviado aos servos.
-    hw_sign = sentido físico do servo (-1 = montado ao contrário)."""
+    """Simulated camera: the object moves in the image according to the PULSE sent to the servos.
+    hw_sign = physical servo direction (-1 = mounted in reverse)."""
 
     def __init__(self, pt, obj_pan_deg, obj_tilt_deg, hw_sign=(1, 1)):
         self.pt, self.obj, self.sign = pt, (obj_pan_deg, obj_tilt_deg), hw_sign

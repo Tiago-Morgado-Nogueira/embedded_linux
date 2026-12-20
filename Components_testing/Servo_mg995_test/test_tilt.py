@@ -20,7 +20,7 @@ def step_to(servo: Servo, cur: float, goal: float, step: float = 0.02, delay: fl
 
 def main():
     factory = LGPIOFactory()
-    # initial_value=None evita enviar pulso automático antes de definires o valor
+    # initial_value=None prevents sending an automatic pulse before you set the value
     tilt = Servo(
         TILT_PIN,
         initial_value=None,

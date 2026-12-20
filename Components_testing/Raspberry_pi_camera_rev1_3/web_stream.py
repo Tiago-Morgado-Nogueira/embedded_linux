@@ -4,32 +4,32 @@ from picamera2 import Picamera2
 
 app = Flask(__name__)
 
-# Inicializar e configurar a câmara OV5647
+# Initialize and configure the OV5647 camera
 picam2 = Picamera2()
 camera_config = picam2.create_video_configuration(main={"size": (1280, 720)})
 picam2.configure(camera_config)
 picam2.start()
 
 def generate_frames():
-    """Gerador contínuo de fotogramas em formato JPEG para streaming."""
+    """Continuous generator of JPEG frames for streaming."""
     while True:
-        # Capturar o fotograma da câmara
+        # Capture the frame from the camera
         frame = picam2.capture_array()
         
-        # Converter de RGB (Picamera2) para BGR
+        # Convert from RGB (Picamera2) to BGR
         success, buffer = cv2.imencode('.jpg', cv2.cvtColor(frame, cv2.COLOR_RGB2BGR))
         if not success:
             continue
         
         frame_bytes = buffer.tobytes()
         
-        # Produzir o fluxo no formato multipart/x-mixed-replace exigido pelo MJPEG
+        # Produce the multipart/x-mixed-replace stream required by MJPEG
         yield (b'--frame\r\n'
                b'Content-Type: image/jpeg\r\n\r\n' + frame_bytes + b'\r\n')
 
 @app.route('/')
 def index():
-    """Página HTML simples que incorpora o fluxo de vídeo."""
+    """Simple HTML page that embeds the video stream."""
     return """
     <html>
         <head>
@@ -46,7 +46,7 @@ def index():
 
 @app.route('/video_feed')
 def video_feed():
-    """Rota que serve o fluxo contínuo de vídeo."""
+    """Route that serves the continuous video stream."""
     return Response(generate_frames(),
                     mimetype='multipart/x-mixed-replace; boundary=frame')
 

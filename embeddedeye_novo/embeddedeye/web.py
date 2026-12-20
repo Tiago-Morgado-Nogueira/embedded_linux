@@ -1,4 +1,4 @@
-"""Página web: vídeo em direto, máscara, estado e botões. Não mexe no hardware."""
+"""Web page: live video, mask, state, and controls. Does not touch the hardware."""
 import logging
 
 from flask import Flask, Response, jsonify

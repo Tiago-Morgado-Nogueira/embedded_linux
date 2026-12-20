@@ -1086,7 +1086,7 @@ def main():
     if load_reference():
         print("Referência visual carregada do ficheiro.")
 
-    # Ir já para a posição inicial e ficar lá: assim o 'd' e o 'f' não fazem saltar a câmara
+    # Go directly to the initial position and stay there: 'd' and 'f' will not make the camera jump
     servos.hold_home()
     with state_lock:
         status_data["servo_enabled"] = servos.enabled

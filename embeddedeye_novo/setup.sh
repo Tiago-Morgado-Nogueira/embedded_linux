@@ -1,5 +1,5 @@
 #!/bin/bash
-# Setup do EmbeddedEye (Raspberry Pi 4, Raspberry Pi OS)
+# EmbeddedEye setup (Raspberry Pi 4, Raspberry Pi OS)
 set -e
 cd "$(dirname "$(readlink -f "$0")")"
 
@@ -10,7 +10,7 @@ sudo apt update
 sudo apt install -y python3-picamera2 python3-opencv python3-numpy python3-flask \
     python3-lgpio python3-pytest
 
-echo "[2/3] PWM de hardware para os servos (GPIO18 = pan, GPIO19 = tilt)..."
+echo "[2/3] Hardware PWM for the servos (GPIO18 = pan, GPIO19 = tilt)..."
 CONFIG=/boot/firmware/config.txt
 [ -f "$CONFIG" ] || CONFIG=/boot/config.txt
 LINE="dtoverlay=pwm-2chan,pin=18,func=2,pin2=19,func2=2"
@@ -26,7 +26,7 @@ else
     fi
 fi
 
-echo "[3/3] Testes sem hardware..."
+echo "[3/3] Hardware-free tests..."
 python3 -m pytest -q tests
 
 echo "--------------------------------------------------------"

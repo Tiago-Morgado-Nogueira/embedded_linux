@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Ball tracking com câmara pan/tilt (ao estilo do vídeo "DIY Pan-Tilt Camera").
+"""Ball tracking with a pan/tilt camera (in the style of the "DIY Pan-Tilt Camera" video).
 
-    python3 ball_tracking.py              # janelas OpenCV (precisa do ambiente gráfico / VNC)
-    python3 ball_tracking.py --web        # sem ecrã: ver em http://<ip-do-pi>:5000
-    python3 ball_tracking.py --no-servos  # só a visão
+    python3 ball_tracking.py              # OpenCV windows (requires a graphical environment / VNC)
+    python3 ball_tracking.py --web        # no screen: view at http://<pi-ip>:5000
+    python3 ball_tracking.py --no-servos  # vision only
 
-Como funciona (igual ao vídeo):
-  1. Imagem 600x450 -> blur -> HSV -> máscara da cor -> erode/dilate
-  2. Maior contorno -> círculo mínimo (x, y, raio) + rasto vermelho
-  3. Se o centro sair da zona morta (±30 px do centro), corrige o ângulo:
-         A = A + (x - centro) / (2 * px_por_grau)
-     (px_por_grau = largura / campo de visão; o "2" corrige metade do erro de cada vez)
+How it works (same as the video):
+  1. 600x450 image -> blur -> HSV -> colour mask -> erode/dilate
+  2. Largest contour -> minimum circle (x, y, radius) + red trail
+  3. If the centre leaves the dead zone (+/-30 px from the centre), correct the angle:
+         A = A + (x - center) / (2 * px_per_angle)
+     (px_per_angle = width / field of view; "2" corrects half the error each time)
 
-Pinos (NÃO trocar sem trocar os fios):
-    PAN  (servo da base)    -> GPIO18 = pino físico 12
-    TILT (servo lateral)    -> GPIO19 = pino físico 35
-Servos alimentados por fonte externa 5-6 V, com GND comum ao Pi.
+Pins (DO NOT change without changing the wiring):
+    PAN  (base servo)       -> GPIO18 = physical pin 12
+    TILT (side servo)       -> GPIO19 = physical pin 35
 """
 import argparse
 import glob
@@ -27,56 +26,56 @@ from collections import deque
 import cv2
 import numpy as np
 
-# =============================================================== AJUSTAR AQUI
-# Cor da bola (HSV do OpenCV: H 0-179). Valores do vídeo para uma bola verde:
-# O mais fácil: pôr o objeto no CENTRO da imagem e carregar 'c' (aprende a cor sozinho).
-COLOR_LOWER = (20, 120, 120)       # amarelo
+# =============================================================== ADJUST HERE
+# Ball colour (OpenCV HSV: H 0-179). Values from the video for a green ball:
+# Easiest: put the object at the CENTRE of the image and press 'c' (learns the colour itself).
+COLOR_LOWER = (20, 120, 120)       # yellow
 COLOR_UPPER = (35, 255, 255)
-# Verde do vídeo: (29, 86, 6) a (64, 255, 255)
-COLOR_MARGIN = (8, 70, 90)         # tolerância usada pelo 'c' (H, S, V); S e V vão sempre até 255
+# Green from the video: (29, 86, 6) to (64, 255, 255)
+COLOR_MARGIN = (8, 70, 90)         # tolerance used by 'c' (H, S, V); S and V always go to 255
 
 PAN_PIN, TILT_PIN = 18, 19
 
-# Ângulos dos servos (0-180 graus, 90 = meio do curso)
-PAN_START, TILT_START = 90, 90     # posição inicial: ajusta até a câmara ficar DIREITA
-PAN_MIN, PAN_MAX = 20, 160         # limites de movimento (não bater na estrutura)
-TILT_MIN, TILT_MAX = 70, 110       # tilt mais limitado: não apontar para a mesa/fios
-# Sentido: se a câmara FOGE da bola num eixo, troca o sinal desse eixo
-PAN_DIR = -1                       # log 18/12 23:32: aumentar o pan roda a câmara para a ESQUERDA
+# Servo angles (0-180 degrees, 90 = midpoint)
+PAN_START, TILT_START = 90, 90     # initial position: adjust until the camera faces RIGHT
+PAN_MIN, PAN_MAX = 20, 160         # movement limits (do not hit the structure)
+TILT_MIN, TILT_MAX = 70, 110       # tighter tilt limit: do not point at the table/wires
+# Direction: if the camera RUNS AWAY from the ball on one axis, invert that axis
+PAN_DIR = -1                       # log 18/12 23:32: increasing pan rotates the camera to the LEFT
 TILT_DIR = +1
 
-# ---- velocidade e sensibilidade (ajustar aqui) ----
-DEAD_ZONE_PX = 40                  # ±40 px à volta do centro: não mexe (maior = menos sensível)
-MAX_SPEED_DEG_S = 10.0             # velocidade máxima a seguir (graus por segundo); menor = mais lento
-GAIN = 0.3                         # fração do erro corrigida de cada vez (0.5 = o vídeo); menor = mais suave
-RETURN_SPEED_DEG_S = 8.0           # velocidade a voltar à posição inicial quando perde o objeto
-SERVO_PERIOD_S = 0.05              # corrige até 20x/s em passos pequenos (movimento mais suave)
-MAX_STEP_DEG = MAX_SPEED_DEG_S * SERVO_PERIOD_S   # passo máximo por correção (1° a 10°/s)
-TRACK_TILT = True                  # False (ou --so-pan): tilt DESLIGADO (prender a câmara direita à mão)
-AUTO_FLIP = False                  # inverter o sentido sozinho (desligado: baralha-se se a câmara cair)
-ONE_SERVO_AT_A_TIME = True         # servos ligados ao 5 V do Pi: nunca mexer os dois ao mesmo tempo
-LOST_RETURN_S = 5.0                # objeto perdido durante este tempo -> volta (devagar) à posição inicial
+# ---- speed and sensitivity (adjust here) ----
+DEAD_ZONE_PX = 40                  # +/-40 px around the centre: no movement (larger = less sensitive)
+MAX_SPEED_DEG_S = 10.0             # maximum tracking speed (degrees per second); lower = slower
+GAIN = 0.3                         # fraction of error corrected each time (0.5 = video); lower = smoother
+RETURN_SPEED_DEG_S = 8.0           # speed when returning to the initial position after losing the object
+SERVO_PERIOD_S = 0.05              # correct up to 20 times/s in small steps (smoother motion)
+MAX_STEP_DEG = MAX_SPEED_DEG_S * SERVO_PERIOD_S   # maximum step per correction (1 degree to 10 degrees/s)
+TRACK_TILT = True                  # False (or --so-pan): tilt OFF (hold the camera facing right manually)
+AUTO_FLIP = False                  # invert direction automatically (off: confused if the camera falls)
+ONE_SERVO_AT_A_TIME = True         # servos powered from the Pi 5 V: never move both at the same time
+LOST_RETURN_S = 5.0                # object lost for this duration -> slowly return to the initial position
 
-WIDTH, HEIGHT = 600, 450           # tamanho de processamento (como no vídeo)
-HFOV_DEG, VFOV_DEG = 53.5, 41.4    # campo de visão da OV5647 (a câmara do vídeo era 62.2 x 48.8)
-MIN_RADIUS = 10                    # bolas mais pequenas são ignoradas (px)
-MAX_RADIUS = 180                   # manchas maiores (mesa, parede...) são ignoradas (px)
-SIZE_RANGE = (0.5, 2.0)            # depois do 'c': só aceita manchas entre 0.5x e 2x o tamanho do objeto
-REF_RADIUS = None                  # tamanho do objeto, medido pelo 'c'
-MAX_JUMP_PX = 150                  # a seguir um objeto: ignora manchas que "saltem" mais do que isto
-MIN_ROUNDNESS = 0.35               # 1.0 = círculo; ~0.6 = quadrado; ignora manchas compridas/irregulares
-CONFIRM_FRAMES = 10                # o alvo tem de aparecer N imagens seguidas (~1/3 s) antes de mexer
-TRAIL = 64                         # comprimento do rasto vermelho
+WIDTH, HEIGHT = 600, 450           # processing size (as in the video)
+HFOV_DEG, VFOV_DEG = 53.5, 41.4    # OV5647 field of view (the video camera was 62.2 x 48.8)
+MIN_RADIUS = 10                    # smaller balls are ignored (px)
+MAX_RADIUS = 180                   # larger blobs (table, wall...) are ignored (px)
+SIZE_RANGE = (0.5, 2.0)            # after 'c': only accept blobs from 0.5x to 2x the object size
+REF_RADIUS = None                  # object size measured by 'c'
+MAX_JUMP_PX = 150                  # while tracking: ignore blobs that "jump" more than this
+MIN_ROUNDNESS = 0.35               # 1.0 = circle; ~0.6 = square; ignore long/irregular blobs
+CONFIRM_FRAMES = 10                # target must appear in N consecutive frames (~1/3 s) before moving
+TRAIL = 64                         # red trail length
 # ============================================================================
 
-PX_PER_DEG_X = WIDTH / HFOV_DEG    # ~11.2 px por grau (no vídeo: 9.6463)
-PX_PER_DEG_Y = HEIGHT / VFOV_DEG   # ~10.9 px por grau (no vídeo: 9.2213)
+PX_PER_DEG_X = WIDTH / HFOV_DEG    # ~11.2 px per degree (video: 9.6463)
+PX_PER_DEG_Y = HEIGHT / VFOV_DEG   # ~10.9 px per degree (video: 9.2213)
 
 
 # --------------------------------------------------------------- servos
 class Servo:
-    """Servo num pino: PWM de hardware do kernel (/sys/class/pwm) se existir,
-    senão lgpio. Ângulo 0-180 -> pulso 500-2500 us."""
+    """Servo on a pin: kernel hardware PWM (/sys/class/pwm) when available,
+    otherwise lgpio. Angle 0-180 -> pulse 500-2500 us."""
 
     def __init__(self, pin, enabled=True):
         self.pin, self.enabled, self.mode = pin, enabled, "desligado"
@@ -143,12 +142,12 @@ def _write(path, value, ignore=False):
             raise
 
 
-# --------------------------------------------------------------- visão
+# --------------------------------------------------------------- vision
 def learn_colour(frame):
-    """Aprende a cor do objeto que está no CENTRO (quadrado rosa de 30x30 px).
+    """Learn the object's colour at the CENTRE (30x30 px pink square).
 
-    Usa a distribuição real das cores do objeto (percentis 5-95%) em vez de uma margem
-    fixa, para o intervalo ficar justo e não apanhar o fundo."""
+    Uses the object's real colour distribution (5-95 percentiles) instead of a fixed
+    margin, so the range stays tight and does not capture the background."""
     global COLOR_LOWER, COLOR_UPPER, REF_RADIUS
     h, w = frame.shape[:2]
     hsv = cv2.cvtColor(cv2.GaussianBlur(frame, (11, 11), 0), cv2.COLOR_BGR2HSV)
@@ -162,11 +161,11 @@ def learn_colour(frame):
         return
     COLOR_LOWER = (int(max(0, lo[0] - 4)), int(max(40, lo[1] - 30)), int(max(40, lo[2] - 50)))
     COLOR_UPPER = (int(min(179, hi[0] + 4)), 255, 255)
-    # quanto da imagem tem esta cor? se for muito, o fundo é parecido com o objeto
+    # how much of the image has this colour? if too much, the background resembles the object
     mask = cv2.inRange(hsv, COLOR_LOWER, COLOR_UPPER)
     frac = cv2.countNonZero(mask) / mask.size
     print(f"[cor] aprendida: {COLOR_LOWER} a {COLOR_UPPER}  (ocupa {frac*100:.0f}% da imagem)")
-    # tamanho do objeto: a mancha que contém o centro da imagem
+    # object size: the blob that contains the image centre
     REF_RADIUS = None
     clean = cv2.dilate(cv2.erode(mask, None, iterations=2), None, iterations=2)
     for c in cv2.findContours(clean, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
@@ -184,10 +183,10 @@ def learn_colour(frame):
 
 
 def find_ball(frame, last=None):
-    """Devolve ((x, y), raio, mask) da bola, ou (None, 0, mask).
+    """Return ((x, y), radius, mask) for the ball, or (None, 0, mask).
 
-    Só aceita manchas REDONDAS e de tamanho razoável (ignora mesa/fundo da mesma cor).
-    Se já estava a seguir uma bola, escolhe a mancha mais perto da última posição."""
+    Only accepts ROUND blobs of a reasonable size (ignores table/background of the same colour).
+    If already tracking a ball, choose the blob closest to the last position."""
     blurred = cv2.GaussianBlur(frame, (11, 11), 0)
     hsv = cv2.cvtColor(blurred, cv2.COLOR_BGR2HSV)
     mask = cv2.inRange(hsv, COLOR_LOWER, COLOR_UPPER)
@@ -217,7 +216,7 @@ def find_ball(frame, last=None):
     if not candidates:
         return None, 0, mask
     if last is not None:
-        # já estava a seguir algo: fica com a mancha mais perto, se não tiver saltado demasiado
+        # already tracking something: keep the closest blob if it has not jumped too far
         best = min(candidates, key=lambda k: (k[0][0] - last[0]) ** 2 + (k[0][1] - last[1]) ** 2)
         if np.hypot(best[0][0] - last[0], best[0][1] - last[1]) > MAX_JUMP_PX:
             find_ball.why = "a única mancha da cor está longe do objeto (provavelmente o fundo)"
@@ -228,16 +227,16 @@ def find_ball(frame, last=None):
 
 
 def update_ref_radius(center, radius, last):
-    """Enquanto segue o objeto, o tamanho de referência acompanha-o devagar
-    (o objeto pode aproximar-se/afastar-se sem ser rejeitado)."""
+    """While tracking the object, the reference size follows it slowly
+    (the object can move closer/farther away without being rejected)."""
     global REF_RADIUS
     if REF_RADIUS and center is not None and last is not None:
         REF_RADIUS = 0.8 * REF_RADIUS + 0.2 * radius
 
 
 def auto_direction(cam, ctrl):
-    """Descobre sozinho o sentido de cada servo: mexe-o um pouco e vê para onde o
-    objeto anda na imagem. O objeto tem de estar visível e PARADO."""
+    """Discover each servo's direction automatically: move it slightly and see where the
+    object moves in the image. The object must be visible and STOPPED."""
     global PAN_DIR, TILT_DIR
 
     def where(n=6):
@@ -275,7 +274,7 @@ def auto_direction(cam, ctrl):
         if abs(d) < 10:
             print(f"[sentido] {axis}: o objeto quase não mexeu ({d:+.0f} px); o servo está a mexer?")
             continue
-        # regra de controlo: A += DIR * erro  ->  para convergir, DIR tem de ter o sinal oposto a d
+        # control rule: A += DIR * error -> for convergence, DIR must have the opposite sign to d
         results[axis] = -1 if d > 0 else +1
         print(f"[sentido] {axis}: +6 graus moveu o objeto {d:+.0f} px -> {axis.upper()}_DIR = {results[axis]:+d}")
     PAN_DIR = results.get("pan", PAN_DIR)
@@ -285,9 +284,9 @@ def auto_direction(cam, ctrl):
     ctrl.active = was_active
 
 
-# --------------------------------------------------------------- controlo
+# --------------------------------------------------------------- control
 class PanTiltControl:
-    """A fórmula do vídeo, com zona morta, limites, sentido e bola perdida."""
+    """The formula from the video, with dead zone, limits, direction, and lost ball."""
 
     def __init__(self, pan, tilt):
         self.pan, self.tilt = pan, tilt
@@ -301,14 +300,14 @@ class PanTiltControl:
         self.now = 0.0
 
     def _check_direction(self, axis, err_now):
-        """Depois de mexer um eixo: se o objeto ficou MAIS longe do centro, conta.
-        2 vezes seguidas -> o sentido desse eixo está trocado: inverte-o."""
+        """After moving an axis: if the object got FARTHER from the centre, count it.
+        2 times in a row -> that axis direction is reversed: invert it."""
         global PAN_DIR, TILT_DIR
         before, worse = self.watch[axis]
         if before is None:
             return
         self.watch[axis][0] = None
-        if err_now > before + 8:            # piorou (mais de 8 px)
+        if err_now > before + 8:            # worsened (more than 8 px)
             worse += 1
         else:
             worse = 0
@@ -333,7 +332,7 @@ class PanTiltControl:
               "(copia para o topo do ficheiro)", flush=True)
 
     def _return_home_slowly(self, now):
-        """Volta à posição inicial aos poucos (sem 'ganda volta')."""
+        """Return slowly to the initial position (without a big swing)."""
         if now - self.last_move < SERVO_PERIOD_S:
             return
         step = RETURN_SPEED_DEG_S * SERVO_PERIOD_S
@@ -341,7 +340,7 @@ class PanTiltControl:
             self.a0 += max(-step, min(step, PAN_START - self.a0))
             self.pan.set(self.a0)
             self.last_move = now
-        elif TRACK_TILT and abs(self.a1 - TILT_START) > 0.01:     # um servo de cada vez
+        elif TRACK_TILT and abs(self.a1 - TILT_START) > 0.01:     # one servo at a time
             self.a1 += max(-step, min(step, TILT_START - self.a1))
             self.tilt.set(self.a1)
             self.last_move = now
@@ -352,11 +351,11 @@ class PanTiltControl:
         if TRACK_TILT:
             self.tilt.set(self.a1)
         else:
-            self.tilt.off()          # modo só pan: tilt sem sinal = não gasta corrente
+            self.tilt.off()          # pan-only mode: tilt without signal = no current draw
 
     def update(self, center, now):
         self.now = now
-        # só confia no alvo depois de CONFIRM_FRAMES imagens seguidas (ignora "piscadelas")
+        # only trust the target after CONFIRM_FRAMES consecutive images (ignore "blinks")
         self.seen_count = self.seen_count + 1 if center is not None else 0
         if self.seen_count < CONFIRM_FRAMES:
             center = None
@@ -365,7 +364,7 @@ class PanTiltControl:
         if not self.active:
             return "PARADO"
         if center is None:
-            # perdeu o objeto logo a seguir a um movimento que o afastou -> sentido trocado
+            # lost the object immediately after a movement that pushed it away -> direction reversed
             for axis in ("pan", "tilt"):
                 if self.watch[axis][1] >= 1 and now - self.flipped_at.get(axis, -99) > 2.0:
                     self.watch[axis] = [None, 0]
@@ -383,13 +382,13 @@ class PanTiltControl:
             self._check_direction("tilt", abs(y - cy))
         move_pan = abs(x - cx) > DEAD_ZONE_PX
         move_tilt = TRACK_TILT and abs(y - cy) > DEAD_ZONE_PX
-        # um eixo que já está no limite não consegue ajudar: não conta
+        # an axis already at its limit cannot help: do not count it
         if (self.a0 <= PAN_MIN and PAN_DIR * (x - cx) < 0) or (self.a0 >= PAN_MAX and PAN_DIR * (x - cx) > 0):
             move_pan = False
         if (self.a1 <= TILT_MIN and TILT_DIR * (y - cy) < 0) or (self.a1 >= TILT_MAX and TILT_DIR * (y - cy) > 0):
             move_tilt = False
         if ONE_SERVO_AT_A_TIME and move_pan and move_tilt:
-            # os dois precisam de mexer: alternam (nunca os dois ao mesmo tempo)
+            # both need to move: alternate (never move both at the same time)
             self.turn = "tilt" if getattr(self, "turn", "tilt") == "pan" else "pan"
             move_pan, move_tilt = self.turn == "pan", self.turn == "tilt"
         moved = False
@@ -421,7 +420,7 @@ def draw(frame, center, radius, pts, state, ctrl):
     if center is not None:
         cv2.circle(frame, (int(center[0]), int(center[1])), int(radius), (0, 255, 255), 2)
         cv2.circle(frame, (int(center[0]), int(center[1])), 5, (0, 0, 255), -1)
-    for i in range(1, len(pts)):                      # rasto vermelho (como no vídeo)
+    for i in range(1, len(pts)):                      # red trail (as in the video)
         if pts[i - 1] is None or pts[i] is None:
             continue
         thickness = int(np.sqrt(TRAIL / float(i + 1)) * 2.5)
@@ -431,7 +430,7 @@ def draw(frame, center, radius, pts, state, ctrl):
 
 
 # --------------------------------------------------------------- web (opcional)
-BOUNDARY = "embeddedeye-jpeg-boundary-7f3a9c"   # marcador longo: nunca aparece dentro de um JPEG
+BOUNDARY = "embeddedeye-jpeg-boundary-7f3a9c"   # long marker: never appears inside a JPEG
 
 
 def start_web(shared):
@@ -444,7 +443,7 @@ def start_web(shared):
         last = None
         while True:
             jpg = shared.get(key)
-            if jpg is None or jpg is last:          # só envia imagens novas
+            if jpg is None or jpg is last:          # only send new images
                 time.sleep(0.01)
                 continue
             last = jpg
@@ -453,7 +452,7 @@ def start_web(shared):
 
     @app.route("/")
     def index():
-        # se uma imagem falhar, o browser volta a ligar-se sozinho (sem refresh)
+        # if an image fails, the browser reconnects automatically (without refresh)
         return ("<body style='background:#111;color:#eee;font-family:sans-serif'>"
                 "<h3>Ball tracking</h3>"
                 "<div style='display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap'>"
@@ -506,7 +505,7 @@ def main():
     cam = Picamera2()
     cam.configure(cam.create_preview_configuration(main={"format": "RGB888", "size": (WIDTH, HEIGHT)}))
     cam.start()
-    time.sleep(2.0)                                   # deixar a câmara aquecer
+    time.sleep(2.0)                                   # let the camera warm up
 
     shared = {}
     if use_web:
@@ -541,7 +540,7 @@ def main():
                 if c == "c":
                     learn_colour(frame_raw)
                     pts.clear()
-                    pts.appendleft((WIDTH // 2, HEIGHT // 2))   # seguir o objeto que estava no centro
+                    pts.appendleft((WIDTH // 2, HEIGHT // 2))   # track the object that was at the centre
                 elif c == "a":
                     auto_direction(cam, ctrl)
                 elif c == "s":
@@ -566,7 +565,7 @@ def main():
                 if key == ord("c"):
                     learn_colour(frame_raw)
                     pts.clear()
-                    pts.appendleft((WIDTH // 2, HEIGHT // 2))   # seguir o objeto que estava no centro
+                    pts.appendleft((WIDTH // 2, HEIGHT // 2))   # track the object that was at the centre
                 if key == ord("a"):
                     auto_direction(cam, ctrl)
                 if key == ord("s"):

@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Calibrar a posição inicial da câmara (pan/tilt).
+"""Calibrate the camera's initial position (pan/tilt).
 
-Uso (com o tracker parado):  python3 FINAL/calibrar_servos.py
+Usage (with the tracker stopped):  python3 FINAL/calibrar_servos.py
 
-Os servos não sabem onde estão: o tracker manda-os sempre para um ângulo fixo
-ao arrancar. Este script serve para encontrar o ângulo em que a câmara fica
-DIREITA e virada para a frente, e guarda-o em FINAL/posicao_inicial.json.
-O centroid_servo_tracker.py lê esse ficheiro e passa a arrancar nessa posição.
+The servos do not know where they are: the tracker always sends them to a fixed
+angle at startup. This script finds the angle at which the camera faces
+RIGHT and straight ahead, and saves it to FINAL/posicao_inicial.json.
+centroid_servo_tracker.py reads that file and starts at this position.
 
-Comandos (escrever e Enter):
+Commands (type and press Enter):
     w / s      -> tilt +1 / -1   (w 5 = +5)
     d / a      -> pan  +1 / -1   (d 5 = +5)
     0          -> pan = 0, tilt = 0
-    g          -> GRAVAR a posição atual como posição inicial
-    q          -> sair
-Usa a mesma configuração do tracker (pinos, invert, PWM de hardware ou gpiozero).
+    g          -> SAVE the current position as the initial position
+    q          -> quit
+Uses the same tracker configuration (pins, invert, hardware PWM or gpiozero).
 """
 import json
 

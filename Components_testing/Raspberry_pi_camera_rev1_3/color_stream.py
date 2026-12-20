@@ -13,10 +13,10 @@ werkzeug_log = logging.getLogger("werkzeug")
 werkzeug_log.setLevel(logging.ERROR)
 werkzeug_log.propagate = False
 
-# Variável global para armazenar a última cor detetada (para o painel lateral)
+# Global variable that stores the most recently detected colour (for the side panel)
 current_detected_color = {"name": "A procurar...", "rgb": (100, 100, 100)}
 
-# Inicializar e configurar a câmara OV5647
+# Initialize and configure the OV5647 camera
 picam2 = Picamera2()
 camera_config = picam2.create_video_configuration(main={"size": (1280, 720)})
 picam2.configure(camera_config)
@@ -84,7 +84,7 @@ def generate_frames():
                 color_name, rgb_color = get_closest_color_name((avg_r, avg_g, avg_b))
                 box_color = (int(rgb_color[2]), int(rgb_color[1]), int(rgb_color[0]))
                 
-                # Atualizar variável global para o painel lateral
+                # Update the global variable for the side panel
                 current_detected_color["name"] = color_name
                 current_detected_color["rgb"] = rgb_color
                 
@@ -113,7 +113,7 @@ def index():
         <head>
             <title>Deteção de Cores - OV5647</title>
             <script>
-                // Atualizar o painel lateral automaticamente a cada 200ms
+                // Update the side panel automatically every 200 ms
                 setInterval(async () => {
                     try {
                         let response = await fetch('/color_status');
@@ -133,19 +133,19 @@ def index():
             <h1 style="margin-bottom: 20px;">Deteção de Cores em Direto (OV5647)</h1>
             
             <div style="display: flex; gap: 20px; align-items: flex-start; max-width: 1600px; width: 100%; justify-content: center;">
-                <!-- Feed de Vídeo -->
+                <!-- Video Feed -->
                 <div style="flex: 3; text-align: center;">
                     <img src="/video_feed" style="width: 100%; max-width: 1100px; height: auto; border: 2px solid #3f3f46; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);" />
                 </div>
                 
-                <!-- Pop-up / Painel Lateral ao lado do ecrã -->
+                <!-- Pop-up / Side Panel beside the screen -->
                 <div style="flex: 1; background-color: #27272a; border: 2px solid #3f3f46; border-radius: 12px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); min-width: 250px; text-align: center;">
                     <h3 style="margin-top: 0; color: #a1a1aa; text-transform: uppercase; font-size: 14px; letter-spacing: 1px;">Cor Detetada</h3>
                     
-                    <!-- Caixa de Amostra de Cor -->
+                    <!-- Colour Sample Box -->
                     <div id="color-box" style="width: 100px; height: 100px; margin: 20px auto; border-radius: 50%; border: 4px solid white; background-color: #71717a; transition: background-color 0.3s ease;"></div>
                     
-                    <!-- Nome da Cor -->
+                    <!-- Colour Name -->
                     <h2 id="color-name" style="font-size: 24px; margin: 15px 0 5px 0; font-weight: bold;">A procurar...</h2>
                 </div>
             </div>
@@ -160,7 +160,7 @@ def video_feed():
 
 @app.route('/color_status')
 def color_status():
-    """Rota secundária para enviar a cor atual em JSON para o pop-up lateral."""
+    """Secondary route that sends the current colour as JSON to the side pop-up."""
     return jsonify({
         "name": current_detected_color["name"],
         "rgb": current_detected_color["rgb"]

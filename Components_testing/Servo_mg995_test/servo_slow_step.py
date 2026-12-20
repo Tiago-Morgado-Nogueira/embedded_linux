@@ -13,19 +13,19 @@ try:
 except ImportError:
     GPIO_AVAILABLE = False
 
-# Pinos BCM do Raspberry Pi 4 (Pan = GPIO 18 / pino 12, Tilt = GPIO 19 / pino 35)
+# Raspberry Pi 4 BCM pins (Pan = GPIO 18 / pin 12, Tilt = GPIO 19 / pin 35)
 PAN_PIN = 18
 TILT_PIN = 19
 
-# Posição inicial de referência antes de carregar em 's'
+# Reference initial position before pressing 's'
 START_PAN = 0.0
 START_TILT = 0.0
 
-# Deslocamento de 5 graus quando carregas em 't'
+# 5-degree displacement when pressing 't'
 MOVE_DELTA_DEG = 5.0
 
-STEP_DEG = 0.5        # passo pequeno para rodar devagarinho
-STEP_DELAY = 0.06     # pausa entre cada passo (segundos)
+STEP_DEG = 0.5        # small step for slow rotation
+STEP_DELAY = 0.06     # pause between each step (seconds)
 CALIBRATION_FILE = "posicao_inicial.json"
 
 
@@ -34,7 +34,7 @@ def guardar_posicao_atual(
     tilt_atual: float,
     ficheiro: str = CALIBRATION_FILE,
 ) -> dict[str, float]:
-    """Guarda a posição atual como referência inicial e devolve o registo."""
+    """Save the current position as the initial reference and return the record."""
     pose = {
         "pan": round(float(pan_atual), 2),
         "tilt": round(float(tilt_atual), 2),
@@ -44,14 +44,14 @@ def guardar_posicao_atual(
 
 
 def medir_desvio(pan_atual: float, tilt_atual: float, pose_ref: dict[str, float]) -> tuple[float, float]:
-    """Mede a diferença angular (em graus) face à posição guardada com 's'."""
+    """Measure the angular difference (in degrees) from the position saved with 's'."""
     d_pan = round(float(pan_atual) - float(pose_ref["pan"]), 2)
     d_tilt = round(float(tilt_atual) - float(pose_ref["tilt"]), 2)
     return d_pan, d_tilt
 
 
 def criar_servos():
-    """Inicializa os objetos AngularServo sem escrever ângulos no arranque."""
+    """Initialize AngularServo objects without writing angles at startup."""
     if not GPIO_AVAILABLE:
         return None, None
     factory = LGPIOFactory()
@@ -75,7 +75,7 @@ def criar_servos():
 
 
 def mover_devagar_5_graus(pan_servo, tilt_servo, cur_pan, cur_tilt, pose_ref):
-    """Roda devagarinho +5 graus em Pan e Tilt a partir da posição atual e imprime os ângulos."""
+    """Slowly rotate Pan and Tilt by +5 degrees from the current position and print the angles."""
     goal_pan = max(-45.0, min(45.0, cur_pan + MOVE_DELTA_DEG))
     goal_tilt = max(-30.0, min(30.0, cur_tilt + MOVE_DELTA_DEG))
 
