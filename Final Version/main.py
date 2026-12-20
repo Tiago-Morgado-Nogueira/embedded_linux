@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ball tracking with a pan/tilt camera (in the style of the "DIY Pan-Tilt Camera" video).
+"""Main: track a coloured object with the camera and pan/tilt servos.
 
     python3 main.py              # OpenCV windows (requires a graphical environment / VNC)
     python3 main.py --web        # no screen: view at http://<pi-ip>:5000

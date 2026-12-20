@@ -5,233 +5,231 @@
 [1:42:55.177470339] [8183]  INFO RPI vc4.cpp:445 Registered camera /base/soc/i2c0mux/i2c@1/ov5647@36 to Unicam device /dev/media0 and ISP device /dev/media2
 [1:42:55.184408945] [8164]  INFO Camera camera.cpp:1216 configuring streams: (0) 600x450-RGB888/sRGB (1) 640x480-SGBRG10_CSI2P/RAW
 [1:42:55.184897871] [8183]  INFO RPI vc4.cpp:620 Sensor: /base/soc/i2c0mux/i2c@1/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected unicam format: 640x480-pGAA/RAW
-Servos: PWM de hardware | pan GPIO18 (pino 12), tilt GPIO19 (pino 35)
-Browser: http://<ip-do-pi>:5000
-Comandos: c = aprender cor (objeto no centro) | a = testar sentido dos servos | s = seguir | p = parar | h = posição inicial | q = sair
- * Serving Flask app 'ball_tracking'
+Servos: Hardware PWM | pan GPIO18 (pin 12), tilt GPIO19 (pin 35)
+Browser: http://<pi-ip>:5000
+Commands: c = learn colour (object centred) | a = test servo direction | s = track | p = stop | h = home | q = quit
+ * Serving Flask app 'main'
  * Debug mode: off
-22:39:34 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:35 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:36 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:37 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:38 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:39 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:40 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:41 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:42 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:43 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:44 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:45 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:46 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:47 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:48 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:49 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:50 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:51 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:52 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:53 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:54 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:55 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:56 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:57 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:58 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:39:59 PARADO             pan= 90.0 tilt= 90.0 | x=247 y=206 r=64
-22:40:00 PARADO             pan= 90.0 tilt= 90.0 | x=216 y=50 r=63
-22:40:01 PARADO             pan= 90.0 tilt= 90.0 | x=123 y=219 r=61
-22:40:02 PARADO             pan= 90.0 tilt= 90.0 | x=68 y=280 r=82
-22:40:03 PARADO             pan= 90.0 tilt= 90.0 | x=121 y=238 r=62
-22:40:04 PARADO             pan= 90.0 tilt= 90.0 | x=106 y=198 r=53
-22:40:05 PARADO             pan= 90.0 tilt= 90.0 | x=78 y=104 r=54
-22:40:06 PARADO             pan= 90.0 tilt= 90.0 | x=67 y=108 r=52
-22:40:07 PARADO             pan= 90.0 tilt= 90.0 | x=57 y=107 r=52
-22:40:08 PARADO             pan= 90.0 tilt= 90.0 | x=50 y=112 r=49
-22:40:09 PARADO             pan= 90.0 tilt= 90.0 | x=54 y=266 r=22
-22:40:10 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: nenhum píxel da cor
-22:40:11 PARADO             pan= 90.0 tilt= 90.0 | x=45 y=236 r=22
-22:40:12 PARADO             pan= 90.0 tilt= 90.0 | x=36 y=23 r=45
-22:40:13 PARADO             pan= 90.0 tilt= 90.0 | x=71 y=99 r=69
-22:40:14 PARADO             pan= 90.0 tilt= 90.0 | x=254 y=138 r=62
-22:40:15 PARADO             pan= 90.0 tilt= 90.0 | x=389 y=140 r=57
-22:40:16 PARADO             pan= 90.0 tilt= 90.0 | x=369 y=82 r=58
-22:40:17 PARADO             pan= 90.0 tilt= 90.0 | x=216 y=258 r=54
-22:40:18 PARADO             pan= 90.0 tilt= 90.0 | x=52 y=300 r=73
-22:40:19 PARADO             pan= 90.0 tilt= 90.0 | x=93 y=208 r=57
-22:40:20 PARADO             pan= 90.0 tilt= 90.0 | x=142 y=147 r=81
-22:40:21 PARADO             pan= 90.0 tilt= 90.0 | x=183 y=153 r=93
-22:40:22 PARADO             pan= 90.0 tilt= 90.0 | x=218 y=152 r=118
-22:40:23 PARADO             pan= 90.0 tilt= 90.0 | x=255 y=187 r=68
-22:40:24 PARADO             pan= 90.0 tilt= 90.0 | x=257 y=209 r=68
-22:40:25 PARADO             pan= 90.0 tilt= 90.0 | x=273 y=218 r=73
-22:40:26 PARADO             pan= 90.0 tilt= 90.0 | x=269 y=238 r=73
-22:40:27 PARADO             pan= 90.0 tilt= 90.0 | x=272 y=241 r=76
-22:40:28 PARADO             pan= 90.0 tilt= 90.0 | x=265 y=242 r=78
-22:40:29 PARADO             pan= 90.0 tilt= 90.0 | x=264 y=258 r=79
-22:40:30 PARADO             pan= 90.0 tilt= 90.0 | x=278 y=263 r=78
-22:40:31 PARADO             pan= 90.0 tilt= 90.0 | x=273 y=255 r=78
-22:40:32 PARADO             pan= 90.0 tilt= 90.0 | x=270 y=254 r=78
-22:40:33 PARADO             pan= 90.0 tilt= 90.0 | x=270 y=256 r=79
-22:40:34 PARADO             pan= 90.0 tilt= 90.0 | x=270 y=261 r=78
-22:40:35 PARADO             pan= 90.0 tilt= 90.0 | x=272 y=262 r=79
-22:40:36 PARADO             pan= 90.0 tilt= 90.0 | x=285 y=259 r=79
-22:40:37 PARADO             pan= 90.0 tilt= 90.0 | x=277 y=253 r=79
-22:40:38 PARADO             pan= 90.0 tilt= 90.0 | x=277 y=252 r=78
-22:40:39 PARADO             pan= 90.0 tilt= 90.0 | x=276 y=256 r=79
-22:40:40 PARADO             pan= 90.0 tilt= 90.0 | x=280 y=254 r=78
-22:40:41 PARADO             pan= 90.0 tilt= 90.0 | x=280 y=255 r=78
-22:40:42 PARADO             pan= 90.0 tilt= 90.0 | x=275 y=258 r=82
-22:40:43 PARADO             pan= 90.0 tilt= 90.0 | x=276 y=262 r=81
-22:40:44 PARADO             pan= 90.0 tilt= 90.0 | x=279 y=268 r=82
-22:40:45 PARADO             pan= 90.0 tilt= 90.0 | x=279 y=267 r=82
-22:40:46 PARADO             pan= 90.0 tilt= 90.0 | x=276 y=256 r=81
-22:40:47 PARADO             pan= 90.0 tilt= 90.0 | x=274 y=259 r=81
-22:40:48 PARADO             pan= 90.0 tilt= 90.0 | x=276 y=263 r=80
-22:40:49 PARADO             pan= 90.0 tilt= 90.0 | x=281 y=267 r=81
-22:40:50 PARADO             pan= 90.0 tilt= 90.0 | x=278 y=268 r=81
-22:40:51 PARADO             pan= 90.0 tilt= 90.0 | x=281 y=267 r=80
-22:40:52 PARADO             pan= 90.0 tilt= 90.0 | x=281 y=254 r=79
-22:40:53 PARADO             pan= 90.0 tilt= 90.0 | x=275 y=253 r=81
-22:40:54 PARADO             pan= 90.0 tilt= 90.0 | x=271 y=256 r=80
-22:40:55 PARADO             pan= 90.0 tilt= 90.0 | x=276 y=254 r=80
-22:40:56 PARADO             pan= 90.0 tilt= 90.0 | x=277 y=259 r=80
-22:40:57 PARADO             pan= 90.0 tilt= 90.0 | x=274 y=268 r=81
-22:40:58 PARADO             pan= 90.0 tilt= 90.0 | x=275 y=269 r=80
-22:40:59 PARADO             pan= 90.0 tilt= 90.0 | x=276 y=269 r=80
-22:41:00 PARADO             pan= 90.0 tilt= 90.0 | x=279 y=266 r=79
-22:41:01 PARADO             pan= 90.0 tilt= 90.0 | x=276 y=239 r=76
-22:41:02 PARADO             pan= 90.0 tilt= 90.0 | x=245 y=234 r=77
-22:41:03 PARADO             pan= 90.0 tilt= 90.0 | x=256 y=238 r=78
-22:41:04 PARADO             pan= 90.0 tilt= 90.0 | x=257 y=242 r=78
-22:41:05 PARADO             pan= 90.0 tilt= 90.0 | x=258 y=244 r=77
-22:41:06 PARADO             pan= 90.0 tilt= 90.0 | x=256 y=246 r=78
-22:41:07 PARADO             pan= 90.0 tilt= 90.0 | x=260 y=244 r=79
-22:41:08 PARADO             pan= 90.0 tilt= 90.0 | x=265 y=252 r=80
-22:41:09 PARADO             pan= 90.0 tilt= 90.0 | x=268 y=254 r=79
-[cor] aprendida: (23, 40, 92) a (144, 255, 255)  (ocupa 26% da imagem)
-      tamanho do objeto: r=80 px -> aceita manchas de r=40 a 161
-      AVISO: o quadrado rosa tinha cores muito diferentes - o objeto estava mesmo no centro?
-      AVISO: muita coisa na imagem tem esta cor (fundo parecido). Afasta o objeto do fundo ou usa um objeto de cor mais viva.
-      (para ficar fixa, copia estes valores para COLOR_LOWER/COLOR_UPPER no topo)
-22:41:10 PARADO             pan= 90.0 tilt= 90.0 | x=277 y=254 r=81
-22:41:11 PARADO             pan= 90.0 tilt= 90.0 | x=279 y=235 r=84
-22:41:12 PARADO             pan= 90.0 tilt= 90.0 | x=289 y=113 r=81
-22:41:13 PARADO             pan= 90.0 tilt= 90.0 | x=189 y=111 r=66
-22:41:14 PARADO             pan= 90.0 tilt= 90.0 | x=128 y=273 r=80
-22:41:15 PARADO             pan= 90.0 tilt= 90.0 | x=140 y=204 r=90
-22:41:16 PARADO             pan= 90.0 tilt= 90.0 | x=174 y=131 r=66
-22:41:17 PARADO             pan= 90.0 tilt= 90.0 | x=205 y=127 r=103
-22:41:18 PARADO             pan= 90.0 tilt= 90.0 | x=348 y=222 r=117
-22:41:19 PARADO             pan= 90.0 tilt= 90.0 | x=385 y=221 r=138
-22:41:20 PARADO             pan= 90.0 tilt= 90.0 | x=379 y=236 r=141
-22:41:21 PARADO             pan= 90.0 tilt= 90.0 | x=375 y=242 r=136
-22:41:22 PARADO             pan= 90.0 tilt= 90.0 | x=373 y=241 r=137
-22:41:23 PARADO             pan= 90.0 tilt= 90.0 | x=376 y=245 r=136
-22:41:24 PARADO             pan= 90.0 tilt= 90.0 | x=374 y=242 r=137
-22:41:25 PARADO             pan= 90.0 tilt= 90.0 | x=375 y=242 r=136
-22:41:26 PARADO             pan= 90.0 tilt= 90.0 | x=373 y=243 r=138
-22:41:27 PARADO             pan= 90.0 tilt= 90.0 | x=372 y=243 r=138
-22:41:28 PARADO             pan= 90.0 tilt= 90.0 | x=372 y=243 r=138
-22:41:29 PARADO             pan= 90.0 tilt= 90.0 | x=371 y=240 r=139
-22:41:30 PARADO             pan= 90.0 tilt= 90.0 | x=372 y=239 r=138
-22:41:31 PARADO             pan= 90.0 tilt= 90.0 | x=359 y=224 r=130
-22:41:32 PARADO             pan= 90.0 tilt= 90.0 | x=360 y=232 r=131
-22:41:33 PARADO             pan= 90.0 tilt= 90.0 | x=363 y=235 r=143
-22:41:35 PARADO             pan= 90.0 tilt= 90.0 | x=363 y=234 r=142
-22:41:36 PARADO             pan= 90.0 tilt= 90.0 | x=358 y=232 r=130
-22:41:37 PARADO             pan= 90.0 tilt= 90.0 | x=357 y=233 r=131
-22:41:38 PARADO             pan= 90.0 tilt= 90.0 | x=364 y=241 r=144
-22:41:39 PARADO             pan= 90.0 tilt= 90.0 | x=360 y=237 r=145
-22:41:40 PARADO             pan= 90.0 tilt= 90.0 | x=359 y=238 r=146
-22:41:41 PARADO             pan= 90.0 tilt= 90.0 | x=355 y=237 r=132
-22:41:42 PARADO             pan= 90.0 tilt= 90.0 | x=355 y=237 r=132
-22:41:43 PARADO             pan= 90.0 tilt= 90.0 | x=359 y=236 r=145
-22:41:44 PARADO             pan= 90.0 tilt= 90.0 | x=354 y=234 r=131
-22:41:45 PARADO             pan= 90.0 tilt= 90.0 | x=354 y=232 r=131
-22:41:46 PARADO             pan= 90.0 tilt= 90.0 | x=353 y=228 r=131
-22:41:47 PARADO             pan= 90.0 tilt= 90.0 | x=351 y=228 r=131
-22:41:48 PARADO             pan= 90.0 tilt= 90.0 | x=348 y=222 r=132
-22:41:49 PARADO             pan= 90.0 tilt= 90.0 | x=345 y=217 r=131
-22:41:50 PARADO             pan= 90.0 tilt= 90.0 | x=344 y=217 r=131
-22:41:51 PARADO             pan= 90.0 tilt= 90.0 | x=344 y=219 r=132
-22:41:52 PARADO             pan= 90.0 tilt= 90.0 | x=345 y=219 r=131
-22:41:53 PARADO             pan= 90.0 tilt= 90.0 | x=344 y=219 r=132
-22:41:54 PARADO             pan= 90.0 tilt= 90.0 | x=344 y=219 r=131
-22:41:55 PARADO             pan= 90.0 tilt= 90.0 | x=344 y=222 r=133
-22:41:56 PARADO             pan= 90.0 tilt= 90.0 | x=344 y=221 r=131
-22:41:57 PARADO             pan= 90.0 tilt= 90.0 | x=343 y=220 r=133
-22:41:58 PARADO             pan= 90.0 tilt= 90.0 | x=342 y=220 r=131
-22:41:59 PARADO             pan= 90.0 tilt= 90.0 | x=342 y=222 r=131
-22:42:00 PARADO             pan= 90.0 tilt= 90.0 | x=342 y=222 r=133
-22:42:01 PARADO             pan= 90.0 tilt= 90.0 | x=343 y=219 r=131
-22:42:02 PARADO             pan= 90.0 tilt= 90.0 | x=341 y=219 r=131
-22:42:03 PARADO             pan= 90.0 tilt= 90.0 | x=339 y=218 r=131
-22:42:04 PARADO             pan= 90.0 tilt= 90.0 | x=339 y=219 r=131
-22:42:05 PARADO             pan= 90.0 tilt= 90.0 | x=339 y=219 r=132
-22:42:06 PARADO             pan= 90.0 tilt= 90.0 | x=338 y=217 r=130
-22:42:07 PARADO             pan= 90.0 tilt= 90.0 | x=339 y=217 r=132
-22:42:08 PARADO             pan= 90.0 tilt= 90.0 | x=338 y=216 r=130
-22:42:09 PARADO             pan= 90.0 tilt= 90.0 | x=339 y=216 r=129
-22:42:10 PARADO             pan= 90.0 tilt= 90.0 | x=341 y=225 r=132
-22:42:11 PARADO             pan= 90.0 tilt= 90.0 | x=339 y=226 r=131
-22:42:12 PARADO             pan= 90.0 tilt= 90.0 | x=340 y=223 r=132
-22:42:13 PARADO             pan= 90.0 tilt= 90.0 | x=340 y=229 r=131
-22:42:14 PARADO             pan= 90.0 tilt= 90.0 | x=341 y=226 r=131
-22:42:15 PARADO             pan= 90.0 tilt= 90.0 | x=340 y=223 r=131
-22:42:16 PARADO             pan= 90.0 tilt= 90.0 | x=340 y=226 r=130
-22:42:17 PARADO             pan= 90.0 tilt= 90.0 | x=337 y=222 r=131
-22:42:18 PARADO             pan= 90.0 tilt= 90.0 | x=337 y=221 r=132
-22:42:19 PARADO             pan= 90.0 tilt= 90.0 | x=336 y=218 r=130
-22:42:20 PARADO             pan= 90.0 tilt= 90.0 | x=336 y=217 r=129
-22:42:21 PARADO             pan= 90.0 tilt= 90.0 | x=337 y=218 r=130
-22:42:22 PARADO             pan= 90.0 tilt= 90.0 | x=337 y=219 r=130
-22:42:23 PARADO             pan= 90.0 tilt= 90.0 | x=336 y=215 r=130
-22:42:24 PARADO             pan= 90.0 tilt= 90.0 | x=335 y=217 r=129
-22:42:25 PARADO             pan= 90.0 tilt= 90.0 | x=336 y=216 r=129
-22:42:26 PARADO             pan= 90.0 tilt= 90.0 | x=336 y=218 r=131
-22:42:27 PARADO             pan= 90.0 tilt= 90.0 | x=336 y=216 r=128
-22:42:28 PARADO             pan= 90.0 tilt= 90.0 | x=335 y=215 r=128
-22:42:29 PARADO             pan= 90.0 tilt= 90.0 | x=336 y=217 r=129
-22:42:30 PARADO             pan= 90.0 tilt= 90.0 | x=336 y=221 r=131
-22:42:31 PARADO             pan= 90.0 tilt= 90.0 | x=336 y=219 r=130
-22:42:32 PARADO             pan= 90.0 tilt= 90.0 | x=339 y=221 r=132
-22:42:33 PARADO             pan= 90.0 tilt= 90.0 | sem alvo: a única mancha da cor está longe do objeto (provavelmente o fundo)
-22:42:34 PARADO             pan= 90.0 tilt= 90.0 | x=216 y=216 r=125
-22:42:35 PARADO             pan= 90.0 tilt= 90.0 | x=265 y=216 r=114
-22:42:36 PARADO             pan= 90.0 tilt= 90.0 | x=292 y=158 r=71
-22:42:37 PARADO             pan= 90.0 tilt= 90.0 | x=195 y=244 r=64
-22:42:38 PARADO             pan= 90.0 tilt= 90.0 | x=124 y=291 r=95
-22:42:39 PARADO             pan= 90.0 tilt= 90.0 | x=131 y=261 r=73
-22:42:40 PARADO             pan= 90.0 tilt= 90.0 | x=143 y=165 r=69
-22:42:41 PARADO             pan= 90.0 tilt= 90.0 | x=151 y=124 r=71
-22:42:42 PARADO             pan= 90.0 tilt= 90.0 | x=204 y=83 r=93
-22:42:43 PARADO             pan= 90.0 tilt= 90.0 | x=301 y=143 r=100
-22:42:44 PARADO             pan= 90.0 tilt= 90.0 | x=389 y=137 r=100
-22:42:45 PARADO             pan= 90.0 tilt= 90.0 | x=489 y=148 r=103
-22:42:46 PARADO             pan= 90.0 tilt= 90.0 | x=391 y=250 r=124
-22:42:47 PARADO             pan= 90.0 tilt= 90.0 | x=289 y=230 r=79
-22:42:48 PARADO             pan= 90.0 tilt= 90.0 | x=243 y=204 r=70
-22:42:49 PARADO             pan= 90.0 tilt= 90.0 | x=265 y=164 r=78
-22:42:50 PARADO             pan= 90.0 tilt= 90.0 | x=248 y=78 r=83
-22:42:51 PARADO             pan= 90.0 tilt= 90.0 | x=252 y=246 r=94
-22:42:52 PARADO             pan= 90.0 tilt= 90.0 | x=260 y=263 r=115
-22:42:53 PARADO             pan= 90.0 tilt= 90.0 | x=173 y=309 r=91
-22:42:54 PARADO             pan= 90.0 tilt= 90.0 | x=38 y=206 r=61
-22:42:55 PARADO             pan= 90.0 tilt= 90.0 | x=176 y=189 r=92
-22:42:56 PARADO             pan= 90.0 tilt= 90.0 | x=206 y=141 r=114
-22:42:57 PARADO             pan= 90.0 tilt= 90.0 | x=301 y=235 r=118
-22:42:58 PARADO             pan= 90.0 tilt= 90.0 | x=351 y=281 r=151
-22:42:59 PARADO             pan= 90.0 tilt= 90.0 | x=353 y=283 r=150
-22:43:00 PARADO             pan= 90.0 tilt= 90.0 | x=342 y=283 r=125
-22:43:01 PARADO             pan= 90.0 tilt= 90.0 | x=336 y=251 r=127
-22:43:02 PARADO             pan= 90.0 tilt= 90.0 | x=316 y=134 r=122
-22:43:03 PARADO             pan= 90.0 tilt= 90.0 | x=269 y=148 r=100
-22:43:04 PARADO             pan= 90.0 tilt= 90.0 | x=283 y=153 r=111
-22:43:05 PARADO             pan= 90.0 tilt= 90.0 | x=284 y=155 r=108
-22:43:06 PARADO             pan= 90.0 tilt= 90.0 | x=292 y=165 r=109
-22:43:07 PARADO             pan= 90.0 tilt= 90.0 | x=282 y=162 r=109
-22:43:08 PARADO             pan= 90.0 tilt= 90.0 | x=282 y=156 r=109
-22:43:09 PARADO             pan= 90.0 tilt= 90.0 | x=290 y=157 r=116
-22:43:10 PARADO             pan= 90.0 tilt= 90.0 | x=278 y=152 r=115
-22:43:11 PARADO             pan= 90.0 tilt= 90.0 | x=281 y=148 r=117
-22:43:12 PARADO             pan= 90.0 tilt= 90.0 | x=292 y=162 r=116
-22:43:13 A SEGUIR           pan= 89.3 tilt= 82.2 | x=320 y=146 r=122
-22:43:14 PERDIDO            pan= 88.3 tilt= 81.0 | sem alvo: mancha r=3 fora de [10,180]
+22:39:34 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:35 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:36 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:37 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:38 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:39 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:40 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:41 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:42 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:43 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:44 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:45 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:46 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:47 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:48 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:49 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:50 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:51 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:52 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:53 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:54 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:55 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:56 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:57 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:58 IDLE               pan= 90.0 tilt= 90.0 | no target: no pixels matching colour
+22:39:59 IDLE               pan= 90.0 tilt= 90.0 | x=247 y=206 r=64
+22:40:00 IDLE               pan= 90.0 tilt= 90.0 | x=255 y=211 r=64
+22:40:01 IDLE               pan= 90.0 tilt= 90.0 | x=264 y=215 r=65
+22:40:02 IDLE               pan= 90.0 tilt= 90.0 | x=272 y=218 r=65
+22:40:03 IDLE               pan= 90.0 tilt= 90.0 | x=281 y=220 r=65
+22:40:04 IDLE               pan= 90.0 tilt= 90.0 | x=288 y=222 r=66
+22:40:05 IDLE               pan= 90.0 tilt= 90.0 | x=293 y=223 r=66
+22:40:06 IDLE               pan= 90.0 tilt= 90.0 | x=296 y=224 r=65
+22:40:07 IDLE               pan= 90.0 tilt= 90.0 | x=298 y=224 r=66
+22:40:08 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=225 r=66
+22:40:09 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=65
+22:40:10 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:40:11 IDLE               pan= 90.0 tilt= 90.0 | x=301 y=225 r=66
+22:40:12 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:13 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=224 r=65
+22:40:14 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:15 IDLE               pan= 90.0 tilt= 90.0 | x=301 y=225 r=66
+22:40:16 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:40:17 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=65
+22:40:18 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=225 r=66
+22:40:19 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:40:20 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:21 IDLE               pan= 90.0 tilt= 90.0 | x=301 y=225 r=65
+22:40:22 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:40:23 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=225 r=66
+22:40:24 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=65
+22:40:25 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:40:26 IDLE               pan= 90.0 tilt= 90.0 | x=301 y=225 r=66
+22:40:27 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:28 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=224 r=65
+22:40:29 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:30 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:31 IDLE               pan= 90.0 tilt= 90.0 | x=301 y=224 r=65
+22:40:32 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:33 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:34 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=224 r=65
+22:40:35 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:36 IDLE               pan= 90.0 tilt= 90.0 | x=301 y=225 r=66
+22:40:37 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:40:38 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=65
+22:40:39 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=225 r=66
+22:40:40 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:40:41 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:42 IDLE               pan= 90.0 tilt= 90.0 | x=301 y=225 r=65
+22:40:43 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:40:44 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=225 r=66
+22:40:45 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=65
+22:40:46 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:40:47 IDLE               pan= 90.0 tilt= 90.0 | x=301 y=225 r=66
+22:40:48 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:49 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=224 r=65
+22:40:50 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:51 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:52 IDLE               pan= 90.0 tilt= 90.0 | x=301 y=224 r=65
+22:40:53 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:54 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:55 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=224 r=65
+22:40:56 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:40:57 IDLE               pan= 90.0 tilt= 90.0 | x=301 y=225 r=66
+22:40:58 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:40:59 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=65
+22:41:00 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=225 r=66
+22:41:01 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:41:02 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:41:03 IDLE               pan= 90.0 tilt= 90.0 | x=301 y=225 r=65
+22:41:04 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:41:05 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=225 r=66
+22:41:06 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=65
+22:41:07 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:41:08 IDLE               pan= 90.0 tilt= 90.0 | x=301 y=225 r=66
+22:41:09 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+[colour] learned: (42, 110, 80) to (78, 255, 255)  (covers 5.8% of frame)
+      object size: r=66 px -> accepts blobs from r=33 to 132
+      (to lock permanently, copy these values to COLOR_LOWER/COLOR_UPPER at top)
+22:41:10 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:41:11 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=224 r=65
+22:41:12 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:41:13 IDLE               pan= 90.0 tilt= 90.0 | x=301 y=225 r=66
+22:41:14 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:41:15 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=65
+22:41:16 IDLE               pan= 90.0 tilt= 90.0 | x=299 y=225 r=66
+22:41:17 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=66
+22:41:18 TRACKING           pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:41:19 TRACKING           pan= 90.0 tilt= 90.0 | x=288 y=224 r=65
+22:41:20 TRACKING           pan= 91.2 tilt= 90.0 | x=296 y=224 r=66
+22:41:21 TRACKING           pan= 91.6 tilt= 90.0 | x=300 y=225 r=66
+22:41:22 TRACKING           pan= 91.6 tilt= 90.0 | x=276 y=223 r=65
+22:41:23 TRACKING           pan= 94.0 tilt= 90.0 | x=292 y=225 r=66
+22:41:24 TRACKING           pan= 94.8 tilt= 90.0 | x=299 y=225 r=66
+22:41:25 TRACKING           pan= 94.8 tilt= 90.0 | x=264 y=222 r=64
+22:41:26 TRACKING           pan= 98.4 tilt= 90.2 | x=288 y=224 r=65
+22:41:27 TRACKING           pan= 99.6 tilt= 90.2 | x=300 y=225 r=66
+22:41:28 TRACKING           pan= 99.6 tilt= 90.2 | x=258 y=221 r=64
+22:41:29 TRACKING           pan=103.8 tilt= 90.4 | x=286 y=224 r=65
+22:41:30 TRACKING           pan=105.2 tilt= 90.4 | x=299 y=225 r=66
+22:41:31 TRACKING           pan=105.2 tilt= 90.4 | x=251 y=220 r=64
+22:41:32 TRACKING           pan=110.1 tilt= 90.7 | x=284 y=223 r=65
+22:41:33 TRACKING           pan=111.7 tilt= 90.7 | x=300 y=225 r=66
+22:41:35 TRACKING           pan=111.7 tilt= 90.7 | x=301 y=214 r=66
+22:41:36 TRACKING           pan=111.7 tilt= 91.8 | x=300 y=222 r=66
+22:41:37 TRACKING           pan=111.7 tilt= 92.1 | x=300 y=224 r=65
+22:41:38 TRACKING           pan=111.7 tilt= 92.1 | x=301 y=202 r=67
+22:41:39 TRACKING           pan=111.7 tilt= 94.4 | x=300 y=218 r=66
+22:41:40 TRACKING           pan=111.7 tilt= 95.1 | x=300 y=224 r=66
+22:41:41 TRACKING           pan=111.7 tilt= 95.1 | x=302 y=191 r=68
+22:41:42 TRACKING           pan=111.7 tilt= 98.5 | x=301 y=214 r=67
+22:41:43 TRACKING           pan=111.7 tilt= 99.6 | x=300 y=224 r=66
+22:41:44 TRACKING           pan=111.7 tilt= 99.6 | x=299 y=225 r=66
+22:41:45 TRACKING           pan=111.7 tilt= 99.6 | x=300 y=225 r=66
+22:41:46 TRACKING           pan=111.7 tilt= 99.6 | x=301 y=224 r=65
+22:41:47 TRACKING           pan=111.7 tilt= 99.6 | x=300 y=225 r=66
+22:41:48 TRACKING           pan=111.7 tilt= 99.6 | x=316 y=225 r=66
+22:41:49 TRACKING           pan=110.1 tilt= 99.6 | x=305 y=225 r=66
+22:41:50 TRACKING           pan=109.6 tilt= 99.6 | x=301 y=225 r=66
+22:41:51 TRACKING           pan=109.6 tilt= 99.6 | x=328 y=226 r=65
+22:41:52 TRACKING           pan=106.8 tilt= 99.6 | x=309 y=225 r=66
+22:41:53 TRACKING           pan=105.9 tilt= 99.6 | x=301 y=225 r=66
+22:41:54 TRACKING           pan=105.9 tilt= 99.6 | x=341 y=227 r=65
+22:41:55 TRACKING           pan=101.8 tilt= 99.4 | x=313 y=226 r=66
+22:41:56 TRACKING           pan=100.5 tilt= 99.4 | x=301 y=225 r=66
+22:41:57 TRACKING           pan=100.5 tilt= 99.4 | x=352 y=228 r=64
+22:41:58 TRACKING           pan= 95.3 tilt= 99.1 | x=317 y=226 r=65
+22:41:59 TRACKING           pan= 93.6 tilt= 99.1 | x=301 y=225 r=66
+22:42:00 TRACKING           pan= 93.6 tilt= 99.1 | x=300 y=236 r=66
+22:42:01 TRACKING           pan= 93.6 tilt= 98.0 | x=300 y=228 r=66
+22:42:02 TRACKING           pan= 93.6 tilt= 97.7 | x=300 y=225 r=66
+22:42:03 TRACKING           pan= 93.6 tilt= 97.7 | x=301 y=244 r=65
+22:42:04 TRACKING           pan= 93.6 tilt= 95.8 | x=300 y=231 r=66
+22:42:05 TRACKING           pan= 93.6 tilt= 95.2 | x=300 y=225 r=66
+22:42:06 TRACKING           pan= 93.6 tilt= 95.2 | x=299 y=252 r=65
+22:42:07 TRACKING           pan= 93.6 tilt= 92.5 | x=300 y=233 r=66
+22:42:08 TRACKING           pan= 93.6 tilt= 91.7 | x=300 y=225 r=66
+22:42:09 TRACKING           pan= 93.6 tilt= 91.7 | x=301 y=225 r=65
+22:42:10 TRACKING           pan= 93.6 tilt= 91.7 | x=300 y=224 r=66
+22:42:11 TRACKING           pan= 93.6 tilt= 91.7 | x=300 y=225 r=66
+22:42:12 TRACKING           pan= 93.6 tilt= 91.7 | x=299 y=225 r=66
+22:42:13 TRACKING           pan= 93.6 tilt= 91.7 | x=300 y=224 r=65
+22:42:14 TRACKING           pan= 93.6 tilt= 91.7 | x=300 y=225 r=66
+22:42:15 TRACKING           pan= 93.6 tilt= 91.7 | x=319 y=225 r=66
+22:42:16 TRACKING           pan= 91.7 tilt= 91.7 | x=306 y=225 r=66
+22:42:17 TRACKING           pan= 91.1 tilt= 91.7 | x=301 y=225 r=66
+22:42:18 TRACKING           pan= 91.1 tilt= 91.7 | x=300 y=224 r=65
+22:42:19 TRACKING           pan= 91.1 tilt= 91.7 | x=300 y=225 r=66
+22:42:20 TRACKING           pan= 91.1 tilt= 91.7 | x=301 y=225 r=66
+22:42:21 TRACKING           pan= 91.1 tilt= 91.7 | x=300 y=224 r=66
+22:42:22 TRACKING           pan= 91.1 tilt= 91.7 | x=299 y=225 r=66
+22:42:23 TRACKING           pan= 91.1 tilt= 91.7 | x=300 y=225 r=65
+22:42:24 TRACKING           pan= 91.1 tilt= 91.7 | x=300 y=224 r=66
+22:42:25 TRACKING           pan= 91.1 tilt= 91.7 | x=301 y=225 r=66
+22:42:26 TRACKING           pan= 91.1 tilt= 91.7 | x=300 y=225 r=66
+22:42:27 TRACKING           pan= 91.1 tilt= 91.7 | x=299 y=224 r=65
+22:42:28 TRACKING           pan= 91.1 tilt= 91.7 | x=300 y=225 r=66
+22:42:29 TRACKING           pan= 91.1 tilt= 91.7 | x=300 y=225 r=66
+22:42:30 TRACKING           pan= 91.1 tilt= 91.7 | x=301 y=224 r=65
+22:42:31 TRACKING           pan= 91.1 tilt= 91.7 | x=300 y=225 r=66
+22:42:32 TRACKING           pan= 91.1 tilt= 91.7 | x=300 y=225 r=66
+22:42:33 TRACKING           pan= 91.1 tilt= 91.7 | x=286 y=224 r=65
+22:42:34 TRACKING           pan= 92.5 tilt= 91.7 | x=295 y=224 r=66
+22:42:35 TRACKING           pan= 93.0 tilt= 91.7 | x=299 y=225 r=66
+22:42:36 TRACKING           pan= 93.0 tilt= 91.7 | x=278 y=223 r=65
+22:42:37 TRACKING           pan= 95.2 tilt= 91.7 | x=293 y=224 r=66
+22:42:38 TRACKING           pan= 95.9 tilt= 91.7 | x=299 y=225 r=66
+22:42:39 TRACKING           pan= 95.9 tilt= 91.7 | x=269 y=222 r=64
+22:42:40 TRACKING           pan= 99.0 tilt= 91.9 | x=290 y=224 r=65
+22:42:41 TRACKING           pan=100.0 tilt= 91.9 | x=299 y=225 r=66
+22:42:42 TRACKING           pan=100.0 tilt= 91.9 | x=261 y=221 r=64
+22:42:43 TRACKING           pan=103.9 tilt= 92.1 | x=287 y=224 r=65
+22:42:44 TRACKING           pan=105.2 tilt= 92.1 | x=299 y=225 r=66
+22:42:45 TRACKING           pan=105.2 tilt= 92.1 | x=255 y=220 r=64
+22:42:46 TRACKING           pan=109.7 tilt= 92.4 | x=285 y=223 r=65
+22:42:47 TRACKING           pan=111.2 tilt= 92.4 | x=300 y=225 r=66
+22:42:48 TRACKING           pan=111.2 tilt= 92.4 | x=301 y=211 r=67
+22:42:49 TRACKING           pan=111.2 tilt= 93.8 | x=300 y=221 r=66
+22:42:50 TRACKING           pan=111.2 tilt= 94.2 | x=300 y=224 r=66
+22:42:51 TRACKING           pan=111.2 tilt= 94.2 | x=301 y=198 r=67
+22:42:52 TRACKING           pan=111.2 tilt= 96.9 | x=300 y=217 r=66
+22:42:53 TRACKING           pan=111.2 tilt= 97.7 | x=300 y=224 r=66
+22:42:54 TRACKING           pan=111.2 tilt= 97.7 | x=300 y=225 r=66
+22:42:55 TRACKING           pan=111.2 tilt= 97.7 | x=299 y=224 r=65
+22:42:56 TRACKING           pan=111.2 tilt= 97.7 | x=300 y=225 r=66
+22:42:57 TRACKING           pan=111.2 tilt= 97.7 | x=301 y=225 r=66
+22:42:58 TRACKING           pan=111.2 tilt= 97.7 | x=300 y=224 r=66
+22:42:59 TRACKING           pan=111.2 tilt= 97.7 | x=300 y=225 r=65
+22:43:00 TRACKING           pan=111.2 tilt= 97.7 | x=299 y=225 r=66
+22:43:01 TRACKING           pan=111.2 tilt= 97.7 | x=300 y=224 r=66
+22:43:02 TRACKING           pan=111.2 tilt= 97.7 | x=300 y=225 r=66
+22:43:03 TRACKING           pan=111.2 tilt= 97.7 | x=301 y=225 r=65
+22:43:04 TRACKING           pan=111.2 tilt= 97.7 | x=300 y=224 r=66
+22:43:05 TRACKING           pan=111.2 tilt= 97.7 | x=299 y=225 r=66
+22:43:06 TRACKING           pan=111.2 tilt= 97.7 | x=300 y=225 r=65
+22:43:07 TRACKING           pan=111.2 tilt= 97.7 | x=300 y=224 r=66
+22:43:08 TRACKING           pan=111.2 tilt= 97.7 | x=301 y=225 r=66
+22:43:09 TRACKING           pan=111.2 tilt= 97.7 | x=300 y=225 r=66
+22:43:10 TRACKING           pan=111.2 tilt= 97.7 | x=299 y=224 r=65
+22:43:11 TRACKING           pan=111.2 tilt= 97.7 | x=300 y=225 r=66
+22:43:12 TRACKING           pan=111.2 tilt= 97.7 | x=300 y=225 r=66
+22:43:13 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=225 r=66
+22:43:14 IDLE               pan= 90.0 tilt= 90.0 | x=300 y=224 r=65
