@@ -18,7 +18,7 @@ Uses the same tracker configuration (pins, invert, hardware PWM or gpiozero).
 """
 import json
 
-from centroid_servo_tracker import HOME_PATH, make_servos
+from Components_testing.FINAL_testing.centroid_servo_tracker import HOME_PATH, make_servos
 
 servos = make_servos()
 pan, tilt = servos.set_angles(servos.init_pan, servos.init_tilt)
