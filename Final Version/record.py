@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Record what ball_tracking.py shows in the browser (image + mask) to an .mp4 file.
+"""Record what main.py shows in the browser (image + mask) to an .mp4 file.
 
-In one terminal:  python3 ball_tracking.py --web 2>&1 | tee log.txt
+In one terminal:  python3 main.py --web 2>&1 | tee log.txt
 In another:       python3 gravar.py                 # record until Ctrl+C
                   python3 gravar.py --segundos 60   # record 60 s
 
@@ -66,7 +66,7 @@ def main():
     t0 = time.time()
     while "frame" not in store:
         if time.time() - t0 > 10:
-            print("Não recebi imagens. O ball_tracking.py está a correr com --web?")
+            print("Não recebi imagens. O main.py está a correr com --web?")
             return
         time.sleep(0.1)
 

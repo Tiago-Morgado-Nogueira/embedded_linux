@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Ball tracking with a pan/tilt camera (in the style of the "DIY Pan-Tilt Camera" video).
 
-    python3 ball_tracking.py              # OpenCV windows (requires a graphical environment / VNC)
-    python3 ball_tracking.py --web        # no screen: view at http://<pi-ip>:5000
-    python3 ball_tracking.py --no-servos  # vision only
+    python3 main.py              # OpenCV windows (requires a graphical environment / VNC)
+    python3 main.py --web        # no screen: view at http://<pi-ip>:5000
+    python3 main.py --no-servos  # vision only
 
 How it works (same as the video):
   1. 600x450 image -> blur -> HSV -> colour mask -> erode/dilate
